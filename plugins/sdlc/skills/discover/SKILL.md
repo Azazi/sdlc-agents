@@ -46,7 +46,9 @@ Run [the phase loop](${CLAUDE_PLUGIN_ROOT}/references/process/phase-loop.md) wit
   the problem exists and how often; market size inputs; regulatory constraints for the domain.
   Use `web_research` when available; without it, mark every market claim as an assumption.
 - **Never invent numbers.** A market figure, user count, or price without a source is an
-  assumption with a verification method, never a fact.
+  assumption with a verification method, never a fact. Still size the opportunity: when nothing can be sourced, compute
+  an order-of-magnitude range from logged assumptions, label it assumption-based, and name the
+  input that would move it most. An empty estimate is not acceptable.
 - **Contradictions in the input** (for example "free for users" and "must be profitable from
   launch with no other revenue") are surfaced explicitly. If they change the recommendation,
   follow the escalation process.

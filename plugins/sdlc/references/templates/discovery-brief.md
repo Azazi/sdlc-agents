@@ -48,7 +48,9 @@ nothing changed, say so: that is a finding.>
 ## Opportunity size
 
 - **Method**: <top-down, bottom-up, or comparable; explain the arithmetic>
-- **Estimate**: <a range, never a single point, with each input sourced or logged as an assumption>
+- **Estimate**: <a range, never a single point, with each input sourced or logged as an assumption.
+  When no input can be sourced, still give an order-of-magnitude range computed from logged
+  assumptions and label it assumption-based; never leave the estimate empty>
 - **What would make it bigger or smaller**: <the inputs the estimate is most sensitive to>
 
 ## Competitive landscape
