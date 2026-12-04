@@ -120,5 +120,69 @@ class LintTest(unittest.TestCase):
         self.assertTrue(any("does not match plugin.json name 'renamed'" in m for m in messages))
 
 
+def registry(**overrides: object) -> str:
+    capability = {"id": "cloud_provider", "domain": "infrastructure", "purpose": "Read cloud resources.",
+                  "signals": ["region"], "examples": ["Example Cloud"], "phases": ["architecture"], "sensitive": True}
+    capability.update(overrides)
+    return json.dumps({"version": 1, "domains": [{"id": "infrastructure", "name": "Infrastructure"}],
+                       "phases": ["architecture"], "capabilities": [capability]})
+
+
+class CapabilityRegistryLintTest(unittest.TestCase):
+    PATH = "plugins/sdlc/references/capabilities/registry.json"
+
+    def setUp(self) -> None:
+        self.repo = RepoFixture()
+
+    def tearDown(self) -> None:
+        self.repo.close()
+
+    def test_given_valid_registry_when_linted_then_no_findings(self) -> None:
+        self.repo.write(self.PATH, registry())
+
+        messages = self.repo.messages()
+
+        self.assertEqual(messages, [])
+
+    def test_given_unknown_domain_when_linted_then_reported(self) -> None:
+        self.repo.write(self.PATH, registry(domain="weather"))
+
+        messages = self.repo.messages()
+
+        self.assertIn("capability 'cloud_provider' has unknown domain 'weather'", messages)
+
+    def test_given_custom_prefix_in_shared_registry_when_linted_then_reported(self) -> None:
+        self.repo.write(self.PATH, registry(id="x_local_tool"))
+
+        messages = self.repo.messages()
+
+        self.assertTrue(any("must not use the custom 'x_' prefix" in m for m in messages))
+
+    def test_given_missing_sensitivity_when_linted_then_reported(self) -> None:
+        payload = json.loads(registry())
+        del payload["capabilities"][0]["sensitive"]
+        self.repo.write(self.PATH, json.dumps(payload))
+
+        messages = self.repo.messages()
+
+        self.assertIn("capability 'cloud_provider' is missing sensitive", messages)
+
+    def test_given_duplicate_ids_when_linted_then_reported(self) -> None:
+        payload = json.loads(registry())
+        payload["capabilities"].append(dict(payload["capabilities"][0]))
+        self.repo.write(self.PATH, json.dumps(payload))
+
+        messages = self.repo.messages()
+
+        self.assertIn("capability id 'cloud_provider' is duplicated", messages)
+
+    def test_given_unknown_phase_when_linted_then_reported(self) -> None:
+        self.repo.write(self.PATH, registry(phases=["astrology"]))
+
+        messages = self.repo.messages()
+
+        self.assertIn("capability 'cloud_provider' has unknown phases ['astrology']", messages)
+
+
 if __name__ == "__main__":
     unittest.main()

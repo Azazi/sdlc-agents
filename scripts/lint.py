@@ -6,7 +6,8 @@ Checks what `claude plugin validate` does not:
   - skill and agent frontmatter required by this repository's conventions;
   - `${CLAUDE_PLUGIN_ROOT}` and `${CLAUDE_SKILL_DIR}` references resolve to real files;
   - relative Markdown links resolve;
-  - marketplace entries point at a plugin whose manifest name matches.
+  - marketplace entries point at a plugin whose manifest name matches;
+  - the capability registry is well formed (ADR 0002).
 
 Standard library only, so it runs anywhere Python 3.10+ runs.
 Usage: python3 scripts/lint.py [repo-root]
@@ -28,6 +29,9 @@ PATH_VARIABLE = re.compile(r"\$\{(CLAUDE_PLUGIN_ROOT|CLAUDE_SKILL_DIR)\}/([A-Za-
 MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 TEXT_SUFFIXES = {".md", ".json", ".yaml", ".yml", ".py", ".txt", ".sh", ""}
 REQUIRED_AGENT_KEYS = ("name", "description", "model", "color")
+SNAKE = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$")
+REGISTRY_SUFFIX = "references/capabilities/registry.json"
+REQUIRED_CAPABILITY_KEYS = ("id", "domain", "purpose", "signals", "examples", "phases", "sensitive")
 
 
 @dataclass(frozen=True)
@@ -182,6 +186,51 @@ def check_marketplace(root: Path, files: Iterable[Path]) -> list[Finding]:
     return findings
 
 
+def capability_problems(capability: dict, domains: set[str], phases: set[str], seen: set[str]) -> list[str]:
+    """Problems with one registry entry; an empty list means it is valid."""
+    missing = [key for key in REQUIRED_CAPABILITY_KEYS if key not in capability]
+    if missing:
+        return [f"capability {capability.get('id', '?')!r} is missing {', '.join(missing)}"]
+    ident = capability["id"]
+    problems = []
+    if not SNAKE.match(ident) or ident.startswith("x_"):
+        problems.append(f"capability id {ident!r} must be snake_case and must not use the custom 'x_' prefix")
+    if ident in seen:
+        problems.append(f"capability id {ident!r} is duplicated")
+    if capability["domain"] not in domains:
+        problems.append(f"capability {ident!r} has unknown domain {capability['domain']!r}")
+    if unknown := set(capability["phases"]) - phases:
+        problems.append(f"capability {ident!r} has unknown phases {sorted(unknown)}")
+    if not capability["signals"] or not all(isinstance(x, str) and x for x in capability["signals"]):
+        problems.append(f"capability {ident!r} needs at least one non-empty signal")
+    if not isinstance(capability["sensitive"], bool):
+        problems.append(f"capability {ident!r} 'sensitive' must be true or false")
+    if not str(capability["purpose"]).strip():
+        problems.append(f"capability {ident!r} needs a purpose")
+    return problems
+
+
+def check_capability_registry(root: Path, files: Iterable[Path]) -> list[Finding]:
+    findings = []
+    for path in files:
+        if not path.as_posix().endswith(REGISTRY_SUFFIX):
+            continue
+        try:
+            registry = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            findings.append(Finding(path, error.lineno, f"invalid JSON: {error.msg}"))
+            continue
+        domains = {domain["id"] for domain in registry.get("domains", [])}
+        phases = set(registry.get("phases", []))
+        seen: set[str] = set()
+        for capability in registry.get("capabilities", []):
+            findings.extend(Finding(path, 0, problem) for problem in capability_problems(capability, domains, phases, seen))
+            seen.add(capability.get("id", ""))
+        if not seen:
+            findings.append(Finding(path, 0, "registry defines no capabilities"))
+    return findings
+
+
 CHECKS: tuple[Callable[[Path, list[Path]], list[Finding]], ...] = (
     check_em_dashes,
     check_skills,
@@ -189,6 +238,7 @@ CHECKS: tuple[Callable[[Path, list[Path]], list[Finding]], ...] = (
     check_path_variables,
     check_relative_links,
     check_marketplace,
+    check_capability_registry,
 )
 
 
