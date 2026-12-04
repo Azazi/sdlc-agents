@@ -8,6 +8,7 @@ How a phase agent reads its input and closes gaps before it researches or drafts
 |---|---|---|
 | mode | `--interactive`, `--autonomous` | interactive; autonomous when no way to ask the user exists (for example a headless run) |
 | depth | `--depth quick`, `--depth standard`, `--depth deep` | standard |
+| initiative | `--initiative <kebab-case-slug>` | inherited from a prior artifact, else derived (see below) |
 | inputs | free text, file paths, URLs, prior artifact paths, issue references | the newest approved artifact of the previous phase for the same initiative, if one exists |
 
 Report the resolved mode, depth, and inputs in one line before continuing.
@@ -27,7 +28,7 @@ content, or (autonomous) continue without it and log the gap.
 
 ## Initiative slug
 
-Reuse the `initiative` of any prior artifact. Otherwise derive a short kebab-case slug from the
+Use `--initiative` when given. Otherwise reuse the `initiative` of any prior artifact, or derive a short kebab-case slug from the
 subject and confirm it (interactive) or record it (autonomous). All artifacts of one initiative
 share the slug.
 
