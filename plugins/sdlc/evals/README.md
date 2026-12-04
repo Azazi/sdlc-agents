@@ -2,7 +2,9 @@
 
 Behavioral tests for the sdlc phase agents, run with `claude plugin eval`. Each case is a folder
 holding `prompt.md` (the input, with run limits in its frontmatter) and `graders/` (one criterion
-per file). Phase cases run in `--autonomous` mode at `--depth quick`, so no person needs to answer
+per file). A case that needs files in the workspace before it starts, such as an earlier phase's
+artifact, uses `case.yaml` instead of `prompt.md`, because only `case.yaml` can name a
+`scaffold_script`; its fixtures live in the case's `fixtures/` folder. Phase cases run in `--autonomous` mode at `--depth quick`, so no person needs to answer
 questions and cost stays bounded.
 
 Evals are not part of CI: they call models, cost money, and need credentials. Run them locally
@@ -13,7 +15,7 @@ before merging any change to a skill, template, rubric, or process reference.
 From the repository root:
 
 ```bash
-claude plugin eval plugins/sdlc --no-publish --trust-plugin \
+claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
   --allow-tools Bash Write Edit WebSearch WebFetch \
   --max-cost-usd 30
 ```
@@ -21,6 +23,9 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin \
 - `--case <pattern>` runs a subset, for example `--case 'discover-*'`. Only `*` wildcards work
   (no braces or character classes), and only one `--case` is honored; run several commands to
   select unrelated cases.
+- `--scaffold` runs each fixture case's `scaffold_script`, which only copies files from the
+  case's `fixtures/` folder into the workspace. Without it those cases start from an empty
+  workspace and fail.
 - `--runs <n>` overrides the default of 3 runs per case; use `--runs 1` while piloting.
 - Each case also runs a baseline arm without the plugin, and the report shows the difference.
 - Results land in `plugins/sdlc/evals/results/`, which git ignores.
@@ -40,3 +45,7 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin \
 | `discover-contradictory-brief` | a brief with conflicting requirements | contradictions are surfaced and escalated |
 | `discover-well-specified-brief` | a detailed brief | the brief meets each rubric criterion |
 | `discover-should-not-fire` | a general question | no artifact is produced |
+| `prd-from-discovery-brief` | an approved brief, found by initiative | traceability to the brief, carried-over non-goals, privacy requirement, testable criteria |
+| `prd-ambiguous-input` | vague and contradictory requirements | vague terms flagged, the offline versus real-time conflict surfaced |
+| `prd-stopped-brief` | a brief that recommends stopping | escalation instead of a full PRD |
+| `prd-should-not-fire` | a one-line requirement rewrite | answered inline, no artifact |
