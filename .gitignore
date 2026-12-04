@@ -1,0 +1,13 @@
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Eval run output (reports are regenerated, never committed)
+**/evals/results/
