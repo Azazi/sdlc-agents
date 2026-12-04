@@ -18,7 +18,9 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin \
   --max-cost-usd 30
 ```
 
-- `--case <glob>` runs a subset, for example `--case 'discover-*'`.
+- `--case <pattern>` runs a subset, for example `--case 'discover-*'`. Only `*` wildcards work
+  (no braces or character classes), and only one `--case` is honored; run several commands to
+  select unrelated cases.
 - `--runs <n>` overrides the default of 3 runs per case; use `--runs 1` while piloting.
 - Each case also runs a baseline arm without the plugin, and the report shows the difference.
 - Results land in `plugins/sdlc/evals/results/`, which git ignores.
