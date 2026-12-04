@@ -3,7 +3,7 @@
   "name": "sdlc-agents",
   "description": "Specialist agents for the software development lifecycle: discovery, product requirements, architecture, specification, delivery, and review.",
   "owner": {
-    "name": "sdlc-agents contributors"
+    "name": "Alaa Azazi"
   },
   "plugins": [
     {
