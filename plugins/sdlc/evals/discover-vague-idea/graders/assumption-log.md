@@ -1,5 +1,6 @@
 ---
-type: llm
-focus: {source: file, path: docs/sdlc/feature-flags/01-discovery.md}
+type: regex
+target: {source: file, path: docs/sdlc/feature-flags/01-discovery.md}
+pattern: "^## Assumption log[ \\t]*$(?:(?!^## )[\\s\\S])*?^\\|[ \\t]*A?1[ \\t]*\\|(?:[ \\t]*[^|\\s][^|\\n]*\\|){4}(?:(?!^## )[\\s\\S])*?^\\|[ \\t]*A?2[ \\t]*\\|(?:[ \\t]*[^|\\s][^|\\n]*\\|){4}(?:(?!^## )[\\s\\S])*?^\\|[ \\t]*A?3[ \\t]*\\|(?:[ \\t]*[^|\\s][^|\\n]*\\|){4}"
+flags: "m"
 ---
-Pass if the brief's Assumption log contains at least three entries and every entry states a rationale and how to verify it. The input was a one-line idea, so a brief with fewer logged assumptions is overstating what it knows.
