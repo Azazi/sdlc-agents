@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Discover which tools this environment provides (issue tracker, document store, chat, source host, CI, observability, web research), confirm them with the user, and record the mapping in .sdlc/config.yaml so every sdlc agent can use them.
+description: Discover which tools this environment provides (work tracking, documents, chat, source and CI, cloud and clusters, data, observability, security, business systems, research), confirm them with the user, and record the mapping in .sdlc/config.yaml so every sdlc agent can use them.
 argument-hint: "[--reset]"
 disable-model-invocation: true
 ---
@@ -14,9 +14,11 @@ Map this environment's tools to the capability categories every sdlc agent relie
    for `references/process/capability-discovery.md` under the installed plugin.
 2. With `--reset`, ignore any existing `.sdlc/config.yaml` and rediscover everything; show the
    old and new mapping side by side before overwriting.
-3. Also confirm the artifact locations (`artifacts_dir`, `adr_dir`) and the default publish
+3. Group the confirmation table by registry domain so a long list stays readable, and call out
+   every binding to a sensitive capability with its environments and access level.
+4. Also confirm the artifact locations (`artifacts_dir`, `adr_dir`) and the default publish
    destination.
-4. Finish with the recorded mapping, the categories that will fall back to local behavior, and
+5. Finish with the recorded mapping, the categories that will fall back to local behavior, and
    the suggested first command: `/sdlc:discover <idea>` for a new idea, or the phase that matches
    the user's existing material.
 

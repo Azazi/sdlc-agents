@@ -1,7 +1,7 @@
 # Phase loop
 
 Every phase agent (discovery, PRD, architecture, ...) runs this loop. The phase skill supplies
-four things; this file supplies everything else:
+five things; this file supplies everything else:
 
 | Supplied by the phase skill | Example |
 |---|---|
@@ -9,6 +9,7 @@ four things; this file supplies everything else:
 | `REQUIRED_FACTS`: what must be known before drafting | target users, problem, success metrics |
 | `TEMPLATE`: path to the artifact template | `references/templates/prd.md` |
 | `RUBRIC`: path to the quality rubric and reviewer panel | `references/rubrics/prd.md` |
+| `CAPABILITIES`: registry ids it uses, marked required or optional | required: none; optional: `issue_tracker`, `doc_store`, `product_analytics` |
 
 Follow the steps in order. Escalation ([escalation.md](escalation.md)) may interrupt any step.
 
@@ -25,8 +26,9 @@ identify the initiative slug.
 
 ## 2. Capabilities
 
-Follow [capability-discovery.md](capability-discovery.md) for only the categories this phase
-needs. Never block on a missing capability; fall back and note it.
+Follow [capability-discovery.md](capability-discovery.md) for the phase's `CAPABILITIES` only.
+Never block on a missing optional capability; fall back and note it. A missing required capability
+is an escalation trigger.
 
 ## 3. Close the gaps
 
