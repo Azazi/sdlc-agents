@@ -1,0 +1,40 @@
+# Discovery brief rubric
+
+The quality bar for a discovery brief and the reviewer panel that checks it. Used by
+[../process/review-panel.md](../process/review-panel.md).
+
+## Quality criteria
+
+A brief meets the bar only when every criterion holds.
+
+1. **Problem before solution**: the problem statement names no product, feature, or technology.
+2. **Specific users**: segments are concrete enough to recruit five of them for interviews.
+3. **Evidence is separated from belief**: every factual claim has a source; everything else is in
+   the assumption log with how to verify it.
+4. **Honest sizing**: the estimate is a range, shows its method, and names its most sensitive
+   inputs. No invented market figures.
+5. **Real alternatives**: the landscape includes "do nothing" and manual workarounds, not only
+   named competitors.
+6. **Ranked unknowns**: three to five critical unknowns, ranked, each typed (value, viability,
+   feasibility, usability).
+7. **Falsifiable plan**: every critical unknown has a method, a validating signal, and a kill signal.
+8. **Explicit recommendation**: pursue, investigate further, or stop, with the deciding reason and
+   a stated confidence.
+9. **No premature solutioning**: no feature lists, architectures, or roadmaps; those belong to
+   later phases.
+10. **Readable cold**: someone who was not in the conversation can act on the brief.
+
+## Panel
+
+| id | name | focus |
+|---|---|---|
+| `skeptical-investor` | Skeptical investor | Is the opportunity real, large enough, and timely? Is "why now" a genuine change or a rationalization? Would you fund the evidence plan? |
+| `principal-pm` | Principal product manager | Problem clarity, user specificity, jobs to be done, evidence quality, whether the unknowns are the right ones and correctly ranked. |
+| `customer-advocate` | Customer advocate | Would the named users actually care? Are workarounds and switching costs understood from the user's side? Is anyone excluded or harmed? |
+| `market-analyst` | Market analyst | Accuracy and completeness of the landscape, sizing method and arithmetic, differentiation defensibility, sourcing of every market claim. |
+| `principal-engineer` | Principal engineer | Hidden feasibility risk, build-buy-partner reasoning, dependencies on third parties, anything that makes the opportunity technically implausible. |
+| `risk-and-compliance` | Risk and compliance lead | Regulatory, legal, privacy, security, and ethical exposure; data the opportunity would require and its obligations. |
+| `red-team` | Adversarial red-teamer | The strongest argument that this fails. Wishful assumptions, survivorship bias, motivated reasoning, and what the brief avoids saying. |
+
+At `standard` depth use at least `principal-pm`, `skeptical-investor`, and `red-team`; at `deep`
+depth use the full panel.
