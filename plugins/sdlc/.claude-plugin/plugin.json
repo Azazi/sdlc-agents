@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Lifecycle specialists that interview, research, draft, self-review, and hand off durable artifacts (discovery brief, PRD, architecture, ADRs, specs) using whatever tools your environment provides.",
   "author": {
-    "name": "sdlc-agents contributors"
+    "name": "Alaa Azazi"
   },
   "license": "MIT",
   "keywords": ["sdlc", "product", "prd", "architecture", "adr", "requirements", "review"]
