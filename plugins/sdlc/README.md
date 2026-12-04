@@ -24,6 +24,7 @@ Requires Claude Code 2.1.275 or later.
 |---|---|---|
 | `/sdlc:setup` | Discovers the tools in your environment and records which capability each serves | `.sdlc/config.yaml` |
 | `/sdlc:discover <idea>` | Stress-tests an opportunity and recommends pursue, investigate further, or stop | `docs/sdlc/<initiative>/01-discovery.md` |
+| `/sdlc:prd [brief or idea]` | Turns a discovery brief or idea into testable, traceable requirements | `docs/sdlc/<initiative>/02-prd.md` |
 
 Every phase command accepts `--autonomous` (no questions; assumptions are logged and the artifact
 stays a draft), `--depth quick|standard|deep` (how much research and review), and
