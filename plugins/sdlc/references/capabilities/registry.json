@@ -1,0 +1,459 @@
+{
+  "version": 1,
+  "domains": [
+    {"id": "work_management", "name": "Work management"},
+    {"id": "communication", "name": "Communication"},
+    {"id": "product_and_design", "name": "Product and design"},
+    {"id": "source_and_delivery", "name": "Source and delivery"},
+    {"id": "infrastructure_and_cloud", "name": "Infrastructure and cloud"},
+    {"id": "data", "name": "Data"},
+    {"id": "operations_and_reliability", "name": "Operations and reliability"},
+    {"id": "security_and_compliance", "name": "Security and compliance"},
+    {"id": "business_operations", "name": "Business operations"},
+    {"id": "research_and_knowledge", "name": "Research and knowledge"}
+  ],
+  "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "migration", "gtm", "retrospective", "incident"],
+  "capabilities": [
+    {
+      "id": "issue_tracker",
+      "domain": "work_management",
+      "purpose": "Read tickets and their history; create work items from an approved plan.",
+      "signals": ["issue", "ticket", "story", "epic", "bug", "backlog", "sprint", "work item"],
+      "examples": ["GitHub Issues", "GitLab Issues", "Linear", "Asana", "Azure Boards"],
+      "phases": ["discovery", "prd", "spec", "ship", "retrospective", "incident"],
+      "sensitive": false
+    },
+    {
+      "id": "project_portfolio",
+      "domain": "work_management",
+      "purpose": "Read roadmaps, milestones, goals, and portfolio status to place work in context.",
+      "signals": ["roadmap", "milestone", "initiative", "goal", "okr", "portfolio", "timeline"],
+      "examples": ["Linear", "Asana", "monday.com", "Productboard"],
+      "phases": ["discovery", "prd", "gtm", "retrospective"],
+      "sensitive": false
+    },
+    {
+      "id": "doc_store",
+      "domain": "work_management",
+      "purpose": "Read existing documents; publish approved artifacts for people to read and comment on.",
+      "signals": ["page", "document", "doc", "wiki", "space", "knowledge base", "notebook"],
+      "examples": ["Notion", "Google Docs", "SharePoint", "GitBook"],
+      "phases": ["discovery", "prd", "architecture", "spec", "gtm", "retrospective", "incident"],
+      "sensitive": false
+    },
+    {
+      "id": "whiteboard",
+      "domain": "work_management",
+      "purpose": "Read and create diagrams, sticky-note boards, and workshop canvases.",
+      "signals": ["board", "whiteboard", "sticky", "canvas", "diagram", "mind map"],
+      "examples": ["Miro", "FigJam", "Lucid", "Excalidraw"],
+      "phases": ["discovery", "architecture", "retrospective"],
+      "sensitive": false
+    },
+    {
+      "id": "spreadsheet",
+      "domain": "work_management",
+      "purpose": "Read and write tabular data such as estimates, inventories, and models.",
+      "signals": ["sheet", "spreadsheet", "cell", "range", "workbook", "row", "column"],
+      "examples": ["Google Sheets", "Microsoft Excel", "Airtable", "Smartsheet"],
+      "phases": ["discovery", "prd", "spec", "migration", "gtm"],
+      "sensitive": false
+    },
+    {
+      "id": "file_storage",
+      "domain": "work_management",
+      "purpose": "Read and store files and media outside the repository.",
+      "signals": ["file", "folder", "drive", "upload", "download", "bucket", "asset", "media"],
+      "examples": ["Google Drive", "Dropbox", "Box", "OneDrive", "Cloudinary"],
+      "phases": ["discovery", "prd", "gtm"],
+      "sensitive": false
+    },
+    {
+      "id": "chat",
+      "domain": "communication",
+      "purpose": "Read discussions for context; send an approved escalation note or summary.",
+      "signals": ["message", "channel", "thread", "conversation", "post", "dm", "chat"],
+      "examples": ["Microsoft Teams", "Discord", "Mattermost", "Google Chat"],
+      "phases": ["discovery", "prd", "ship", "incident", "retrospective", "gtm"],
+      "sensitive": false
+    },
+    {
+      "id": "email",
+      "domain": "communication",
+      "purpose": "Read correspondence for context; draft or send approved messages.",
+      "signals": ["email", "mail", "inbox", "draft", "label", "smtp"],
+      "examples": ["Gmail", "Outlook"],
+      "phases": ["discovery", "gtm", "incident"],
+      "sensitive": false
+    },
+    {
+      "id": "calendar_meetings",
+      "domain": "communication",
+      "purpose": "Read meetings, transcripts, and notes; schedule approved events.",
+      "signals": ["calendar", "event", "meeting", "transcript", "recording", "agenda", "availability"],
+      "examples": ["Google Calendar", "Outlook Calendar", "Zoom", "Fireflies"],
+      "phases": ["discovery", "retrospective", "gtm", "incident"],
+      "sensitive": false
+    },
+    {
+      "id": "transactional_messaging",
+      "domain": "communication",
+      "purpose": "Inspect or send product notifications such as transactional email, SMS, and push.",
+      "signals": ["sms", "push notification", "transactional email", "template", "sender", "delivery status"],
+      "examples": ["Twilio", "Resend", "SendGrid", "Amazon SNS"],
+      "phases": ["architecture", "ship", "operate"],
+      "sensitive": true
+    },
+    {
+      "id": "design_tool",
+      "domain": "product_and_design",
+      "purpose": "Read designs, components, and prototypes; link them to requirements.",
+      "signals": ["design", "frame", "component", "prototype", "mockup", "style", "variant"],
+      "examples": ["Figma", "Sketch", "Penpot", "Canva"],
+      "phases": ["prd", "architecture", "spec"],
+      "sensitive": false
+    },
+    {
+      "id": "product_analytics",
+      "domain": "product_and_design",
+      "purpose": "Read usage events, funnels, cohorts, retention, and session replays as evidence.",
+      "signals": ["event", "funnel", "cohort", "retention", "session replay", "engagement", "conversion"],
+      "examples": ["Amplitude", "Mixpanel", "PostHog", "Pendo", "FullStory"],
+      "phases": ["discovery", "prd", "gtm", "retrospective"],
+      "sensitive": false
+    },
+    {
+      "id": "experimentation_flags",
+      "domain": "product_and_design",
+      "purpose": "Read and plan feature flags, staged rollouts, and experiments.",
+      "signals": ["feature flag", "flag", "experiment", "variant", "rollout", "toggle", "a/b"],
+      "examples": ["LaunchDarkly", "GrowthBook", "Statsig", "Unleash"],
+      "phases": ["prd", "spec", "ship", "gtm", "retrospective"],
+      "sensitive": true
+    },
+    {
+      "id": "customer_support",
+      "domain": "product_and_design",
+      "purpose": "Read support conversations, feedback, and surveys as evidence of user needs.",
+      "signals": ["support", "conversation", "feedback", "survey", "nps", "help center", "customer"],
+      "examples": ["Zendesk", "Intercom", "Freshdesk", "Canny"],
+      "phases": ["discovery", "prd", "retrospective", "incident"],
+      "sensitive": false
+    },
+    {
+      "id": "crm_sales",
+      "domain": "product_and_design",
+      "purpose": "Read accounts, deals, and prospect data to size and target an opportunity.",
+      "signals": ["contact", "deal", "lead", "account", "opportunity", "pipeline", "prospect"],
+      "examples": ["Salesforce", "Pipedrive", "Apollo", "Clay"],
+      "phases": ["discovery", "gtm"],
+      "sensitive": false
+    },
+    {
+      "id": "marketing",
+      "domain": "product_and_design",
+      "purpose": "Read and plan campaigns, content, advertising, and audience data.",
+      "signals": ["campaign", "ad", "audience", "newsletter", "seo", "social post", "landing page"],
+      "examples": ["Mailchimp", "Google Ads", "Meta Ads", "Webflow"],
+      "phases": ["gtm"],
+      "sensitive": false
+    },
+    {
+      "id": "vcs_host",
+      "domain": "source_and_delivery",
+      "purpose": "Branches, pull requests, review comments, and repository metadata.",
+      "signals": ["repository", "pull request", "merge request", "branch", "commit", "review", "code owner"],
+      "examples": ["GitHub", "GitLab", "Bitbucket", "Azure Repos"],
+      "phases": ["spec", "ship", "security", "migration", "retrospective"],
+      "sensitive": false
+    },
+    {
+      "id": "ci",
+      "domain": "source_and_delivery",
+      "purpose": "Watch and read pipeline runs and checks; diagnose failures.",
+      "signals": ["workflow", "pipeline", "run", "job", "check", "build", "step", "continuous integration", "teamcity"],
+      "examples": ["GitHub Actions", "GitLab CI", "CircleCI", "Buildkite", "Jenkins"],
+      "phases": ["ship", "migration"],
+      "sensitive": false
+    },
+    {
+      "id": "cd_release",
+      "domain": "source_and_delivery",
+      "purpose": "Read deployment and release state; run approved deployments.",
+      "signals": ["deploy", "deployment", "release", "environment", "promote", "rollback", "canary"],
+      "examples": ["Argo CD", "Spinnaker", "Octopus Deploy", "Harness"],
+      "phases": ["ship", "operate", "migration", "incident"],
+      "sensitive": true
+    },
+    {
+      "id": "artifact_registry",
+      "domain": "source_and_delivery",
+      "purpose": "Read packages and container images, their versions and provenance.",
+      "signals": ["package", "artifact", "image", "container image", "registry", "repository manager", "sbom"],
+      "examples": ["JFrog Artifactory", "GitHub Packages", "Amazon ECR", "npm"],
+      "phases": ["ship", "security", "migration"],
+      "sensitive": false
+    },
+    {
+      "id": "code_intelligence",
+      "domain": "source_and_delivery",
+      "purpose": "Search and navigate code semantically: definitions, references, symbols.",
+      "signals": ["code search", "symbol", "definition", "reference", "language server", "semantic search"],
+      "examples": ["Sourcegraph", "language servers", "Serena"],
+      "phases": ["architecture", "spec", "ship", "migration"],
+      "sensitive": false
+    },
+    {
+      "id": "code_quality",
+      "domain": "source_and_delivery",
+      "purpose": "Read static analysis, coverage, and automated review results.",
+      "signals": ["static analysis", "lint", "coverage", "quality gate", "code smell", "code review", "duplication"],
+      "examples": ["SonarQube", "CodeRabbit", "Codecov", "Qodo"],
+      "phases": ["spec", "ship", "security"],
+      "sensitive": false
+    },
+    {
+      "id": "test_automation",
+      "domain": "source_and_delivery",
+      "purpose": "Run or read automated tests, including end-to-end and load tests.",
+      "signals": ["test", "test run", "e2e", "load test", "performance test", "test suite", "assertion", "benchmark", "eval", "evaluation suite"],
+      "examples": ["Playwright", "Cypress", "k6", "BrowserStack"],
+      "phases": ["spec", "ship", "operate"],
+      "sensitive": false
+    },
+    {
+      "id": "browser_automation",
+      "domain": "source_and_delivery",
+      "purpose": "Drive a browser to inspect web apps, reproduce issues, or gather evidence.",
+      "signals": ["browser", "navigate", "click", "screenshot", "page", "dom", "devtools"],
+      "examples": ["Playwright", "Chrome DevTools", "Puppeteer"],
+      "phases": ["discovery", "ship", "incident"],
+      "sensitive": false
+    },
+    {
+      "id": "api_design",
+      "domain": "source_and_delivery",
+      "purpose": "Read and maintain API specifications, collections, and mocks.",
+      "signals": ["openapi", "api spec", "collection", "schema", "mock server", "endpoint", "graphql schema"],
+      "examples": ["Postman", "Stoplight", "Swagger", "Insomnia"],
+      "phases": ["architecture", "spec", "ship"],
+      "sensitive": false
+    },
+    {
+      "id": "cloud_provider",
+      "domain": "infrastructure_and_cloud",
+      "purpose": "Read cloud accounts, resources, identity, quotas, and cost; make approved changes.",
+      "signals": ["account", "subscription", "project", "region", "compute", "iam", "quota", "billing", "instance", "resource group", "azure", "cloud platform"],
+      "examples": ["AWS", "Google Cloud", "Microsoft Azure", "Oracle Cloud"],
+      "phases": ["architecture", "spec", "ship", "operate", "security", "migration", "incident"],
+      "sensitive": true
+    },
+    {
+      "id": "container_orchestration",
+      "domain": "infrastructure_and_cloud",
+      "purpose": "Read clusters and workloads; make approved changes.",
+      "signals": ["cluster", "namespace", "pod", "deployment", "helm", "manifest", "node", "container"],
+      "examples": ["Kubernetes", "Amazon EKS", "Google GKE", "Azure AKS", "OpenShift", "Nomad"],
+      "phases": ["architecture", "ship", "operate", "migration", "incident"],
+      "sensitive": true
+    },
+    {
+      "id": "infrastructure_as_code",
+      "domain": "infrastructure_and_cloud",
+      "purpose": "Read infrastructure definitions, plans, and state; propose approved changes.",
+      "signals": ["plan", "apply", "state", "module", "stack", "drift", "provider"],
+      "examples": ["Terraform", "OpenTofu", "Pulumi", "AWS CloudFormation", "Ansible"],
+      "phases": ["architecture", "spec", "ship", "migration"],
+      "sensitive": true
+    },
+    {
+      "id": "app_hosting",
+      "domain": "infrastructure_and_cloud",
+      "purpose": "Read and manage application hosting, serverless functions, and preview deployments.",
+      "signals": ["function", "serverless", "edge", "site", "preview", "worker", "app service"],
+      "examples": ["Vercel", "Netlify", "Render", "Railway", "Cloudflare Workers"],
+      "phases": ["architecture", "ship", "operate"],
+      "sensitive": true
+    },
+    {
+      "id": "networking_cdn",
+      "domain": "infrastructure_and_cloud",
+      "purpose": "Read DNS records, CDN, load balancing, and firewall configuration.",
+      "signals": ["dns record", "domain", "cdn", "cache purge", "load balancer", "firewall rule", "waf", "certificate"],
+      "examples": ["Cloudflare", "Fastly", "Amazon Route 53", "Akamai"],
+      "phases": ["architecture", "ship", "operate", "security", "incident"],
+      "sensitive": true
+    },
+    {
+      "id": "secrets_management",
+      "domain": "infrastructure_and_cloud",
+      "purpose": "Check that secrets exist and how they are referenced; never read their values.",
+      "signals": ["secret", "vault", "key", "kms", "credential", "certificate", "rotation"],
+      "examples": ["HashiCorp Vault", "AWS Secrets Manager", "Azure Key Vault", "Doppler"],
+      "phases": ["architecture", "ship", "security"],
+      "sensitive": true
+    },
+    {
+      "id": "database",
+      "domain": "data",
+      "purpose": "Read schemas and query data; plan approved migrations.",
+      "signals": ["sql", "query", "table", "schema", "collection", "migration", "index", "row", "database", "nosql", "document database"],
+      "examples": ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "Neon", "Redis"],
+      "phases": ["architecture", "spec", "ship", "operate", "migration", "incident"],
+      "sensitive": true
+    },
+    {
+      "id": "data_warehouse_bi",
+      "domain": "data",
+      "purpose": "Read warehouse datasets, metrics, and BI dashboards as evidence.",
+      "signals": ["warehouse", "dataset", "dashboard", "report", "metric", "semantic model", "lakehouse", "analytics", "bi", "business intelligence"],
+      "examples": ["Snowflake", "BigQuery", "Databricks", "Looker", "Power BI"],
+      "phases": ["discovery", "prd", "gtm", "retrospective"],
+      "sensitive": false
+    },
+    {
+      "id": "data_pipeline",
+      "domain": "data",
+      "purpose": "Read pipelines, schedules, and streams; plan approved changes.",
+      "signals": ["dag", "pipeline", "etl", "elt", "stream", "topic", "schedule", "job", "spark", "hadoop", "batch processing"],
+      "examples": ["Apache Airflow", "dbt", "Fivetran", "Kafka", "Dagster"],
+      "phases": ["architecture", "ship", "operate", "migration"],
+      "sensitive": true
+    },
+    {
+      "id": "vector_search",
+      "domain": "data",
+      "purpose": "Read and manage embedding indexes for search and retrieval.",
+      "signals": ["embedding", "vector", "index", "similarity", "namespace", "collection"],
+      "examples": ["Pinecone", "Qdrant", "Weaviate", "pgvector"],
+      "phases": ["architecture", "ship"],
+      "sensitive": false
+    },
+    {
+      "id": "ml_platform",
+      "domain": "data",
+      "purpose": "Read models, training runs, evaluations, and model or LLM traces.",
+      "signals": ["model", "training", "experiment run", "evaluation", "endpoint", "prompt", "trace"],
+      "examples": ["MLflow", "Hugging Face", "Amazon SageMaker", "Langfuse"],
+      "phases": ["architecture", "ship", "operate"],
+      "sensitive": false
+    },
+    {
+      "id": "observability",
+      "domain": "operations_and_reliability",
+      "purpose": "Read metrics, logs, traces, dashboards, monitors, and service objectives.",
+      "signals": ["metric", "log", "trace", "span", "dashboard", "monitor", "slo", "alert", "observability", "opentelemetry", "telemetry"],
+      "examples": ["Grafana", "New Relic", "Honeycomb", "Dynatrace", "Prometheus"],
+      "phases": ["architecture", "ship", "operate", "incident", "retrospective"],
+      "sensitive": false
+    },
+    {
+      "id": "error_tracking",
+      "domain": "operations_and_reliability",
+      "purpose": "Read errors, stack traces, crash rates, and release health.",
+      "signals": ["error", "exception", "stack trace", "crash", "release health", "issue group"],
+      "examples": ["Sentry", "Rollbar", "Bugsnag"],
+      "phases": ["ship", "operate", "incident", "retrospective"],
+      "sensitive": false
+    },
+    {
+      "id": "incident_management",
+      "domain": "operations_and_reliability",
+      "purpose": "Read incidents, on-call schedules, timelines, and status pages; open approved incidents.",
+      "signals": ["incident", "on-call", "page", "escalation policy", "status page", "postmortem", "severity"],
+      "examples": ["incident.io", "Rootly", "Opsgenie", "ServiceNow"],
+      "phases": ["operate", "incident", "retrospective"],
+      "sensitive": true
+    },
+    {
+      "id": "security_scanning",
+      "domain": "security_and_compliance",
+      "purpose": "Read vulnerability, dependency, secret, and configuration scan findings.",
+      "signals": ["vulnerability", "cve", "sast", "dast", "sca", "finding", "scan", "advisory"],
+      "examples": ["Semgrep", "Snyk", "StackHawk", "Trivy", "Aikido"],
+      "phases": ["spec", "ship", "security", "migration"],
+      "sensitive": false
+    },
+    {
+      "id": "security_operations",
+      "domain": "security_and_compliance",
+      "purpose": "Read security alerts, detections, and threat intelligence.",
+      "signals": ["detection", "threat", "endpoint", "edr", "siem", "indicator", "alert"],
+      "examples": ["CrowdStrike", "Splunk", "Zscaler", "CrowdSec"],
+      "phases": ["security", "incident"],
+      "sensitive": true
+    },
+    {
+      "id": "identity_access",
+      "domain": "security_and_compliance",
+      "purpose": "Read users, groups, roles, and application access; plan approved changes.",
+      "signals": ["user", "group", "role", "permission", "sso", "oauth", "directory", "policy"],
+      "examples": ["Okta", "Auth0", "Microsoft Entra ID", "WorkOS"],
+      "phases": ["architecture", "security", "ship"],
+      "sensitive": true
+    },
+    {
+      "id": "compliance_grc",
+      "domain": "security_and_compliance",
+      "purpose": "Read controls, frameworks, evidence, and audit status.",
+      "signals": ["control", "framework", "evidence", "audit", "policy", "risk", "soc 2", "iso 27001"],
+      "examples": ["Vanta", "Drata", "OneTrust"],
+      "phases": ["prd", "architecture", "security", "gtm"],
+      "sensitive": false
+    },
+    {
+      "id": "payments_billing",
+      "domain": "business_operations",
+      "purpose": "Read products, prices, subscriptions, and payment events; never move money without approval.",
+      "signals": ["payment", "invoice", "subscription", "price", "refund", "checkout", "payout"],
+      "examples": ["Stripe", "PayPal", "RevenueCat", "Adyen"],
+      "phases": ["prd", "architecture", "ship", "gtm"],
+      "sensitive": true
+    },
+    {
+      "id": "finance_accounting",
+      "domain": "business_operations",
+      "purpose": "Read budgets, costs, and financial plans for business cases.",
+      "signals": ["ledger", "expense", "budget", "forecast", "journal", "cost", "revenue", "investor", "fund", "cap table"],
+      "examples": ["QuickBooks", "NetSuite", "Pigment"],
+      "phases": ["discovery", "gtm", "retrospective"],
+      "sensitive": true
+    },
+    {
+      "id": "legal_contracts",
+      "domain": "business_operations",
+      "purpose": "Read contracts, terms, and policies that constrain requirements.",
+      "signals": ["contract", "agreement", "clause", "terms", "signature", "nda", "policy"],
+      "examples": ["DocuSign", "Ironclad"],
+      "phases": ["prd", "gtm", "security"],
+      "sensitive": false
+    },
+    {
+      "id": "workflow_automation",
+      "domain": "business_operations",
+      "purpose": "Read and trigger approved cross-tool automations.",
+      "signals": ["zap", "automation", "trigger", "action", "flow", "integration", "webhook"],
+      "examples": ["Zapier", "Make", "n8n", "Power Automate"],
+      "phases": ["ship", "gtm"],
+      "sensitive": true
+    },
+    {
+      "id": "web_research",
+      "domain": "research_and_knowledge",
+      "purpose": "Search and read public sources.",
+      "signals": ["search", "fetch", "crawl", "scrape", "browse", "web"],
+      "examples": ["web search", "Exa", "Tavily", "Firecrawl"],
+      "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "migration", "gtm", "retrospective", "incident"],
+      "sensitive": false
+    },
+    {
+      "id": "documentation_lookup",
+      "domain": "research_and_knowledge",
+      "purpose": "Read current, version-specific documentation for libraries, platforms, and APIs.",
+      "signals": ["library docs", "api reference", "documentation", "version", "sdk docs"],
+      "examples": ["Context7", "Microsoft Learn"],
+      "phases": ["architecture", "spec", "ship", "migration"],
+      "sensitive": false
+    }
+  ]
+}
