@@ -9,7 +9,7 @@ Identifier scheme, used for traceability across phases: goals `G1`, `G2`; functi
 `FR1`, `FR2`; non-functional requirements `NFR1`, `NFR2`; metrics `M1`, `M2`. Identifiers are
 never reused or renumbered across versions; a removed requirement is marked `Removed in v<n>`.
 
-```markdown
+````markdown
 ---
 sdlc:
   artifact: prd
@@ -141,7 +141,7 @@ Requirements from the inputs that were ambiguous, contradictory, or untestable, 
 ## Next step
 
 <Run `/sdlc:architecture` with this PRD as input once approved, or what must be resolved first.>
-```
+````
 
 After these sections, add the closing sections required by the artifact contract: Assumption log,
 Open questions, Escalations, Review summary, Change history.
