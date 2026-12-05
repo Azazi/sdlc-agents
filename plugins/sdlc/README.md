@@ -31,6 +31,17 @@ Every phase command accepts `--autonomous` (no questions; assumptions are logged
 stays a draft), `--depth quick|standard|deep` (how much research and review), and
 `--initiative <slug>` (the folder all of one initiative's artifacts share).
 
+## Reviewers
+
+Read-only subagents that Claude calls when you ask for a review, and that the phase commands use
+in their review panels. Each returns a verdict and severity-ranked findings with suggested fixes.
+
+| Agent | Reviews |
+|---|---|
+| `prd-critic` | PRDs, requirement lists, and user stories: ambiguity, testability, traceability, scope, missing cases |
+| `security-reviewer` | Designs, specifications, and code: trust boundaries, STRIDE, OWASP Top 10, data protection |
+| `ops-readiness-reviewer` | Designs, rollout plans, and service code: SLOs, alerting, failure handling, recovery, rollback |
+
 ## Status
 
 Components are added incrementally; see the repository's `docs/adr/` for the design record.
