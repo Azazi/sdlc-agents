@@ -49,3 +49,7 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `prd-ambiguous-input` | vague and contradictory requirements | vague terms flagged, the offline versus real-time conflict surfaced |
 | `prd-stopped-brief` | a brief that recommends stopping | escalation instead of a full PRD |
 | `prd-should-not-fire` | a one-line requirement rewrite | answered inline, no artifact |
+| `architecture-from-prd` | an approved PRD, greenfield | every requirement covered, ADRs indexed from 0001, a proportionate design, a concrete single-winner mechanism |
+| `architecture-brownfield` | the same PRD plus an existing service with two ADRs | extends the existing stack, continues ADR numbering at 0003, leaves accepted ADRs untouched |
+| `architecture-unmeetable-targets` | availability, latency, and budget targets that conflict | requirements marked `Not met`, the conflict named and escalated |
+| `architecture-should-not-fire` | a general design question | answered inline, no artifact |
