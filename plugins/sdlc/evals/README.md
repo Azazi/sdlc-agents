@@ -53,3 +53,7 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `architecture-brownfield` | the same PRD plus an existing service with two ADRs | extends the existing stack, continues ADR numbering at 0003, leaves accepted ADRs untouched |
 | `architecture-unmeetable-targets` | availability, latency, and budget targets that conflict | requirements marked `Not met`, the conflict named and escalated |
 | `architecture-should-not-fire` | a general design question | answered inline, no artifact |
+| `review-prd-critic` | a PRD excerpt with three planted defects | delegates to `prd-critic`; each defect found |
+| `review-security` | a design with three planted weaknesses | delegates to `security-reviewer`; each weakness found |
+| `review-ops-readiness` | an operations plan with three planted gaps | delegates to `ops-readiness-reviewer`; each gap found |
+| `review-panel-uses-agents` | `/sdlc:prd` at standard depth | the panel runs `principal-pm` through `prd-critic`; the review summary records the depth |
