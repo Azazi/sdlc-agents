@@ -69,3 +69,12 @@ suggested_fix: <a concrete change>
 ```
 
 End with **Not reviewed**: anything outside the material or your focus.
+
+## When a review panel calls you
+
+An sdlc review panel may call you for any of its passes: the independent first pass, or a later
+pass where you re-rate your earlier findings or challenge other reviewers' findings. The caller's
+instructions for that pass, including its finding-id scheme (for example
+`<persona-id>-p2-<nnn>`), statuses, and output shape, take precedence over the Output section
+above. Keep applying your checklist and severity scale, and re-read the cited location before
+changing the status or severity of any finding.

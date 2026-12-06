@@ -72,3 +72,12 @@ suggested_fix: <a concrete rewrite or addition>
 
 End with **Strengths** (at most three lines) and **Not reviewed** (anything outside your focus
 or unreadable). Do not pad: if there are no findings at a severity, omit it.
+
+## When a review panel calls you
+
+An sdlc review panel may call you for any of its passes: the independent first pass, or a later
+pass where you re-rate your earlier findings or challenge other reviewers' findings. The caller's
+instructions for that pass, including its finding-id scheme (for example
+`<persona-id>-p2-<nnn>`), statuses, and output shape, take precedence over the Output section
+above. Keep applying your checklist and severity scale, and re-read the cited location before
+changing the status or severity of any finding.

@@ -23,8 +23,9 @@ tool if available, otherwise parallel subagent calls); otherwise adopt each pers
 keep their outputs separate. Reviewers are read-only.
 
 Some personas have a dedicated reviewer agent in this plugin, with a deeper checklist and the same
-finding shape. When subagents are available, run those personas through their agent, passing the
-draft path, the persona's focus, and the depth:
+finding shape. When subagents are available, run those personas through their agent in every pass,
+passing the draft path, the persona's focus, the depth, and that pass's instructions and finding-id
+scheme:
 
 | Rubric | Persona ids | Agent |
 |---|---|---|
