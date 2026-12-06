@@ -42,6 +42,14 @@ in their review panels. Each returns a verdict and severity-ranked findings with
 | `security-reviewer` | Designs, specifications, and code: trust boundaries, STRIDE, OWASP Top 10, data protection |
 | `ops-readiness-reviewer` | Designs, rollout plans, and service code: SLOs, alerting, failure handling, recovery, rollback |
 
+## Models
+
+The phase commands and reviewers run on whatever model your Claude Code session uses (reviewers
+inherit it). The evaluation suite is run on Claude Opus. `--depth standard` and `--depth deep`
+depend on the model launching the review panel as independent subagents; in testing, Claude Haiku
+skipped the panel and reviewed its own draft instead, so use Sonnet or Opus for those depths. The
+review summary in each artifact states how each reviewer actually ran.
+
 ## Status
 
 Components are added incrementally; see the repository's `docs/adr/` for the design record.
