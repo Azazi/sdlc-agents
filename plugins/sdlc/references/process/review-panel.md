@@ -22,6 +22,17 @@ Run each persona as an independent subagent when the environment supports subage
 tool if available, otherwise parallel subagent calls); otherwise adopt each persona in turn and
 keep their outputs separate. Reviewers are read-only.
 
+Some personas have a dedicated reviewer agent in this plugin, with a deeper checklist and the same
+finding shape. When subagents are available, run those personas through their agent in every pass,
+passing the draft path, the persona's focus, the depth, and that pass's instructions and finding-id
+scheme:
+
+| Rubric | Persona ids | Agent |
+|---|---|---|
+| PRD | `principal-pm` | `prd-critic` |
+| any | `security-architect`, `security-and-privacy` | `security-reviewer` |
+| any | `site-reliability-engineer` | `ops-readiness-reviewer` |
+
 ### Pass 1: independent
 
 Each persona reviews the full draft from its focus alone, without seeing other reviews, and
