@@ -83,10 +83,15 @@ reads the cited location and returns `CONFIRMED`, `SEVERITY_ADJUSTED` (with the 
 
 Produce the **Review summary** required by [artifact-contract.md](artifact-contract.md):
 
-- depth and panel used;
+- depth used, and for each persona how it actually ran: as a dedicated reviewer agent (name it),
+  as a generic subagent, or as a self-review in the drafting context;
 - verified findings by severity, with the fix applied or the reason accepted;
 - systemic patterns and compound risks (deep only);
 - false positives removed, with one line each.
+
+Report only what happened. If the depth called for subagents but none ran (the environment has no
+subagent support, or a pass was skipped), say plainly that the review was a self-review at reduced
+depth, and never describe findings, passes, or verification that did not take place.
 
 Then revise the draft (see [phase-loop.md](phase-loop.md), step 6). A confirmed `CRITICAL`
 finding that revision cannot resolve is an escalation trigger; see [escalation.md](escalation.md).

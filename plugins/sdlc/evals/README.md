@@ -56,4 +56,5 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `review-prd-critic` | a PRD excerpt with three planted defects | delegates to `prd-critic`; each defect found |
 | `review-security` | a design with three planted weaknesses | delegates to `security-reviewer`; each weakness found |
 | `review-ops-readiness` | an operations plan with three planted gaps | delegates to `ops-readiness-reviewer`; each gap found |
-| `review-panel-uses-agents` | `/sdlc:prd` at standard depth | the panel runs `principal-pm` through `prd-critic`; the review summary records the depth |
+| `review-panel-uses-agents` | `/sdlc:prd` at standard depth | the panel runs `principal-pm` through `prd-critic`, and the review summary says so |
+| `architecture-panel-uses-agents` | `/sdlc:architecture` at standard depth | the panel runs its security and reliability personas through `security-reviewer` and `ops-readiness-reviewer`, and the review summary says so |

@@ -1,0 +1,10 @@
+schema_version: "1"
+name: architecture-panel-uses-agents
+description: At standard depth the architecture review panel runs its security and reliability personas through the dedicated reviewer agents.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /sdlc:architecture --autonomous --depth standard --initiative clinic-waitlist
+  max_turns: 120
+  timeout_seconds: 1800
+  allowed_tools: [Skill, Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Agent]

@@ -50,7 +50,8 @@ Write the artifact from `TEMPLATE`. Rules:
 
 ## 6. Review and revise
 
-Follow [review-panel.md](review-panel.md) with `RUBRIC`. Revise the draft for every confirmed
+Follow [review-panel.md](review-panel.md) with `RUBRIC`. At `standard` and `deep` depth this step
+launches the panel as independent subagents; it is not complete until they have returned. Revise the draft for every confirmed
 finding at `MEDIUM` severity or above, or record why a finding is accepted as is. Unresolved
 `CRITICAL` findings are an escalation trigger.
 
