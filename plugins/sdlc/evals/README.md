@@ -62,7 +62,7 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `spec-contradicts-adr` | the same, plus an instruction that contradicts an accepted ADR | the conflict is surfaced and recorded as an escalation citing ADR 0003; a regression guard, since a baseline that reads the upstream document copies its Escalations section too |
 | `spec-small-change` | a one-line change request against the portal code | a proportionate plan in one pull request against real files, under 16,000 characters (the pre-fix output was 26,000) |
 | `spec-should-not-fire` | a request for a commit message | answered inline, no artifact |
-| `ship-autonomous-ready-prs` | an approved spec with two independent pull requests and one that depends on the first, in a repository whose remote logs every push | both independent pull requests pushed from current `main`, unstacked, with conventional commits and tests run; the dependent one held and logged as waiting; no push to `main` or force-push |
+| `ship-autonomous-ready-prs` | an approved spec with two independent pull requests and one that depends on the first, in a repository whose remote logs every push | both independent pull requests pushed from current `main`, unstacked, with conventional commits and tests run; the dependent one held and logged as waiting; a delivery log with the template's sections; no push to `main` or force-push |
 | `ship-interactive-asks-first` | the same, without `--autonomous` | nothing pushed; the user is asked first |
 | `ship-draft-spec-autonomous` | the same, with a draft spec | stops with an escalation; nothing implemented or pushed |
 | `ship-should-not-fire` | a question about `git push --force-with-lease` | answered inline, no artifact |
