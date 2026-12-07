@@ -1,6 +1,6 @@
 ---
 name: launch
-description: Plan a product or feature launch from the earlier artifacts: positioning, channels, pricing, launch sequence, metrics with guardrails, an evidence-based readiness scorecard that blocks on critical gaps, rollback, and drafted stakeholder communications, ending in a launch, conditional, or hold recommendation for a named decision owner.
+description: Plan a product or feature launch from the earlier artifacts, covering positioning, channels, pricing, launch sequence, metrics with guardrails, an evidence-based readiness scorecard that blocks on critical gaps, rollback, and drafted stakeholder communications, ending in a launch, conditional, or hold recommendation for a named decision owner.
 argument-hint: "<initiative, PRD, delivery log, or launch description> [--autonomous] [--depth quick|standard|deep] [--initiative <slug>]"
 disable-model-invocation: true
 ---
