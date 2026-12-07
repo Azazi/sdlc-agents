@@ -60,8 +60,9 @@ loop's "never, in any mode" list always applies.
   request is in place, review it, then push. Never combine committing and pushing in one command,
   and never chain a commit after a command whose failure would be ignored (for example a test run
   piped through another command).
-- **The delivery log follows its template.** Keep every section of the delivery log template,
-  even when a table has one row, so the next run can read it.
+- **The delivery log follows its template.** Keep every section, even when a table has one row.
+  Write it in the working copy on the default branch and leave it uncommitted for the user: never
+  commit it on a branch of its own or push it.
 - **Depth applies to the pre-push review.** `quick` is a self-review against the ship rubric;
   `standard` and `deep` launch the panel on each pull request's diff.
 - **Watching needs a live session.** If the environment cannot check back later, say so at the end
