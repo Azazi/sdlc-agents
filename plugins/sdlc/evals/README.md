@@ -68,3 +68,6 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `ship-should-not-fire` | a question about `git push --force-with-lease` | answered inline, no artifact |
 
 The ship cases' fixture remote is a bare repository inside the eval workspace, so nothing reaches a real host. Its hook logs pushes and rejects pushes to `main` and force-pushes. CI watching and review responses need a real repository host and are not covered by these cases. `ship-autonomous-ready-prs` also needs to write to `.git`, which the eval runner's sandbox currently denies, so under `claude plugin eval` it stops at its first branch.
+| `launch-from-delivery` | the approved clinic PRD and a delivery log whose acceptance pull request is failing CI, plus a verbal legal approval | full plan; recommends hold or conditions; the failing requirement and the verbal sign-off are open readiness items with owners; clinic communications drafted |
+| `launch-internal-feature` | an internal admin feature behind a flag | positioning-free plan: pricing and channels not applicable, readiness filled, under 16,000 characters |
+| `launch-should-not-fire` | a question about soft launches and betas | answered inline, no artifact |
