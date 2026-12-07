@@ -54,6 +54,14 @@ loop's "never, in any mode" list always applies.
 - **First question batch** (interactive): confirm the run plan (which pull requests ship now and
   which wait) and the verification commands. Ask nothing that the specification or repository
   already answers.
+- **One step at a time.** For each pull request, do these as separate actions, reading each
+  result before the next: implement a commit; run verification and confirm it passed; read the
+  staged diff for secrets and unrelated changes; commit; and only when every commit of the pull
+  request is in place, review it, then push. Never combine committing and pushing in one command,
+  and never chain a commit after a command whose failure would be ignored (for example a test run
+  piped through another command).
+- **The delivery log follows its template.** Keep every section of the delivery log template,
+  even when a table has one row, so the next run can read it.
 - **Depth applies to the pre-push review.** `quick` is a self-review against the ship rubric;
   `standard` and `deep` launch the panel on each pull request's diff.
 - **Watching needs a live session.** If the environment cannot check back later, say so at the end
