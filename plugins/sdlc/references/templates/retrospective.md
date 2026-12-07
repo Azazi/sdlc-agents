@@ -6,7 +6,8 @@ them: the launch plan's metrics, readiness scorecard, and predictions are the ba
 document checks against, and the delivery log records what actually shipped.
 
 Identifier scheme: launch metrics keep their `M` ids; readiness items keep their `R` ids; findings
-are `F1`, `F2`; hypotheses are `H1`, `H2`; follow-up actions are `A1`, `A2`.
+are `F1`, `F2`; hypotheses are `H1`, `H2`; follow-up actions are `FA1`, `FA2`
+(assumptions keep the assumption log's `A` ids).
 
 The retrospective is blameless: it names systems, decisions, and conditions, never individuals as
 causes. Customer feedback is summarized and anonymized; never copy personal data into it.
