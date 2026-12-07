@@ -48,7 +48,9 @@ Run [the phase loop](${CLAUDE_PLUGIN_ROOT}/references/process/phase-loop.md) wit
   dependency, a PRD or a plain change request is enough: say so in the Scope section, record the
   design decisions here, and keep the plan proportionate (often one pull request). Keep the
   document short too: one line for each section that does not apply, no restating of upstream
-  documents, and tables only where they carry information; a few pages, not a full specification.
+  documents, and tables only where they carry information. Aim for under 1,500 words in total; a
+  change this size needs one decision, one contract, its tests, and its commits, not a full
+  specification.
 - **Read the code before planning it.** Every file named is either an existing path you have read
   or explicitly marked new. Follow the patterns found for structure, naming, errors, tests, and
   configuration. Read-only commands (listing files, reading configuration, listing tests) are
