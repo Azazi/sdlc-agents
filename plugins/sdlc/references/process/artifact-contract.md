@@ -13,8 +13,9 @@ Read `.sdlc/config.yaml` in the project root if present (see
 | Phase artifacts | `docs/sdlc/<initiative>/<NN>-<artifact>.md` |
 | Architecture decision records | `docs/adr/<NNNN>-<kebab-title>.md` |
 
-Phase numbers: `01` discovery, `02` prd, `03` architecture, `04` spec, `05` delivery, `06` launch. ADR numbers continue the
-highest number already in the ADR directory; never reuse a number.
+Phase numbers: `01` discovery, `02` prd, `03` architecture, `04` spec, `05` delivery, `06` launch,
+`07` retrospective. ADR numbers continue the highest number already in the ADR directory; never
+reuse a number.
 
 When there is no project directory (for example a conversation outside any repository), ask where
 to save, suggesting the current directory.
