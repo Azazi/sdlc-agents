@@ -34,6 +34,8 @@ The change meets the bar only when every criterion holds.
 | `qa-lead` | QA lead | Whether the tests prove the acceptance scenarios and failure modes, and whether any test was weakened. |
 | `security-architect` | Security architect | Validation, authorization, injection, secrets, and personal data in the diff. |
 | `site-reliability-engineer` | Site reliability engineer | Failure handling, observability, migration safety, and rollback. |
+| `data-engineer` | Data engineer | Queries, indexes, transactions, and data access patterns: N+1 queries, unbounded fetches, missing indexes, and transaction boundaries. |
+| `design-and-accessibility` | Design and accessibility | Only when the diff touches a user interface: keyboard access, labels, contrast, focus order, and consistency with the existing design. |
 | `red-team` | Adversarial red-teamer | The input or sequence that breaks it, and the commit that does not build alone. |
 
 At `standard` depth use at least `principal-engineer`, `qa-lead`, and `security-architect`; at
