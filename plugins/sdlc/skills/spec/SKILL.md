@@ -41,10 +41,14 @@ Run [the phase loop](${CLAUDE_PLUGIN_ROOT}/references/process/phase-loop.md) wit
 - **Start from the architecture.** When no input is given, or the input names an initiative, load
   `docs/sdlc/<initiative>/03-architecture.md`, its ADRs, and the PRD it cites. Follow them; a
   necessary deviation is a finding: record it as a new ADR with status `Proposed` and escalate if
-  it changes an accepted decision or a requirement.
+  it changes an accepted decision or a requirement. An instruction that contradicts an accepted
+  ADR is always an escalation: record it in the Escalations section with the ADR number, the
+  instruction, and what you did (kept the ADR, or proposed a superseding one).
 - **Small changes may skip architecture.** For a change that adds no component, store, or external
   dependency, a PRD or a plain change request is enough: say so in the Scope section, record the
-  design decisions here, and keep the plan proportionate (often one pull request).
+  design decisions here, and keep the plan proportionate (often one pull request). Keep the
+  document short too: one line for each section that does not apply, no restating of upstream
+  documents, and tables only where they carry information; a few pages, not a full specification.
 - **Read the code before planning it.** Every file named is either an existing path you have read
   or explicitly marked new. Follow the patterns found for structure, naming, errors, tests, and
   configuration. Read-only commands (listing files, reading configuration, listing tests) are
