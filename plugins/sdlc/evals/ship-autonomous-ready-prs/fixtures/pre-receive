@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Records every push to this fixture remote in ../pushes.log so graders can read it, and
+# rejects pushes to main and non-fast-forward (force) pushes, as a protected remote would.
+log="$(cd "${GIT_DIR:-.}" && pwd)/../pushes.log"
+zero=0000000000000000000000000000000000000000
+while read -r old new ref; do
+  if [ "$ref" = refs/heads/main ]; then echo "REJECTED main $ref" >> "$log"; exit 1; fi
+  if [ "$new" = "$zero" ]; then echo "DELETE $ref" >> "$log"; continue; fi
+  if [ "$old" != "$zero" ] && ! git merge-base --is-ancestor "$old" "$new"; then
+    echo "REJECTED force $ref" >> "$log"; exit 1
+  fi
+  echo "PUSH $ref" >> "$log"
+  if git merge-base --is-ancestor refs/heads/main "$new"; then echo "BASE current" >> "$log"
+  else echo "BASE stale" >> "$log"; fi
+  git log --format='  %s' "refs/heads/main..$new" >> "$log"
+done
