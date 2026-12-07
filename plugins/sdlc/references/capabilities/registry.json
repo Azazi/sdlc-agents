@@ -12,7 +12,7 @@
     {"id": "business_operations", "name": "Business operations"},
     {"id": "research_and_knowledge", "name": "Research and knowledge"}
   ],
-  "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "migration", "gtm", "retrospective", "incident"],
+  "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "migration", "launch", "retrospective", "incident"],
   "capabilities": [
     {
       "id": "issue_tracker",
@@ -29,7 +29,7 @@
       "purpose": "Read roadmaps, milestones, goals, and portfolio status to place work in context.",
       "signals": ["roadmap", "milestone", "initiative", "goal", "okr", "portfolio", "timeline"],
       "examples": ["Linear", "Asana", "monday.com", "Productboard"],
-      "phases": ["discovery", "prd", "gtm", "retrospective"],
+      "phases": ["discovery", "prd", "launch", "retrospective"],
       "sensitive": false
     },
     {
@@ -38,7 +38,7 @@
       "purpose": "Read existing documents; publish approved artifacts for people to read and comment on.",
       "signals": ["page", "document", "doc", "wiki", "space", "knowledge base", "notebook"],
       "examples": ["Notion", "Google Docs", "SharePoint", "GitBook"],
-      "phases": ["discovery", "prd", "architecture", "spec", "gtm", "retrospective", "incident"],
+      "phases": ["discovery", "prd", "architecture", "spec", "launch", "retrospective", "incident"],
       "sensitive": false
     },
     {
@@ -56,7 +56,7 @@
       "purpose": "Read and write tabular data such as estimates, inventories, and models.",
       "signals": ["sheet", "spreadsheet", "cell", "range", "workbook", "row", "column"],
       "examples": ["Google Sheets", "Microsoft Excel", "Airtable", "Smartsheet"],
-      "phases": ["discovery", "prd", "spec", "migration", "gtm"],
+      "phases": ["discovery", "prd", "spec", "migration", "launch"],
       "sensitive": false
     },
     {
@@ -65,7 +65,7 @@
       "purpose": "Read and store files and media outside the repository.",
       "signals": ["file", "folder", "drive", "upload", "download", "bucket", "asset", "media"],
       "examples": ["Google Drive", "Dropbox", "Box", "OneDrive", "Cloudinary"],
-      "phases": ["discovery", "prd", "gtm"],
+      "phases": ["discovery", "prd", "launch"],
       "sensitive": false
     },
     {
@@ -74,7 +74,7 @@
       "purpose": "Read discussions for context; send an approved escalation note or summary.",
       "signals": ["message", "channel", "thread", "conversation", "post", "dm", "chat"],
       "examples": ["Microsoft Teams", "Discord", "Mattermost", "Google Chat"],
-      "phases": ["discovery", "prd", "ship", "incident", "retrospective", "gtm"],
+      "phases": ["discovery", "prd", "ship", "incident", "retrospective", "launch"],
       "sensitive": false
     },
     {
@@ -83,7 +83,7 @@
       "purpose": "Read correspondence for context; draft or send approved messages.",
       "signals": ["email", "mail", "inbox", "draft", "label", "smtp"],
       "examples": ["Gmail", "Outlook"],
-      "phases": ["discovery", "gtm", "incident"],
+      "phases": ["discovery", "launch", "incident"],
       "sensitive": false
     },
     {
@@ -92,7 +92,7 @@
       "purpose": "Read meetings, transcripts, and notes; schedule approved events.",
       "signals": ["calendar", "event", "meeting", "transcript", "recording", "agenda", "availability"],
       "examples": ["Google Calendar", "Outlook Calendar", "Zoom", "Fireflies"],
-      "phases": ["discovery", "retrospective", "gtm", "incident"],
+      "phases": ["discovery", "retrospective", "launch", "incident"],
       "sensitive": false
     },
     {
@@ -119,7 +119,7 @@
       "purpose": "Read usage events, funnels, cohorts, retention, and session replays as evidence.",
       "signals": ["event", "funnel", "cohort", "retention", "session replay", "engagement", "conversion"],
       "examples": ["Amplitude", "Mixpanel", "PostHog", "Pendo", "FullStory"],
-      "phases": ["discovery", "prd", "gtm", "retrospective"],
+      "phases": ["discovery", "prd", "launch", "retrospective"],
       "sensitive": false
     },
     {
@@ -128,7 +128,7 @@
       "purpose": "Read and plan feature flags, staged rollouts, and experiments.",
       "signals": ["feature flag", "flag", "experiment", "variant", "rollout", "toggle", "a/b"],
       "examples": ["LaunchDarkly", "GrowthBook", "Statsig", "Unleash"],
-      "phases": ["prd", "spec", "ship", "gtm", "retrospective"],
+      "phases": ["prd", "spec", "ship", "launch", "retrospective"],
       "sensitive": true
     },
     {
@@ -146,7 +146,7 @@
       "purpose": "Read accounts, deals, and prospect data to size and target an opportunity.",
       "signals": ["contact", "deal", "lead", "account", "opportunity", "pipeline", "prospect"],
       "examples": ["Salesforce", "Pipedrive", "Apollo", "Clay"],
-      "phases": ["discovery", "gtm"],
+      "phases": ["discovery", "launch"],
       "sensitive": false
     },
     {
@@ -155,7 +155,7 @@
       "purpose": "Read and plan campaigns, content, advertising, and audience data.",
       "signals": ["campaign", "ad", "audience", "newsletter", "seo", "social post", "landing page"],
       "examples": ["Mailchimp", "Google Ads", "Meta Ads", "Webflow"],
-      "phases": ["gtm"],
+      "phases": ["launch"],
       "sensitive": false
     },
     {
@@ -308,7 +308,7 @@
       "purpose": "Read warehouse datasets, metrics, and BI dashboards as evidence.",
       "signals": ["warehouse", "dataset", "dashboard", "report", "metric", "semantic model", "lakehouse", "analytics", "bi", "business intelligence"],
       "examples": ["Snowflake", "BigQuery", "Databricks", "Looker", "Power BI"],
-      "phases": ["discovery", "prd", "gtm", "retrospective"],
+      "phases": ["discovery", "prd", "launch", "retrospective"],
       "sensitive": false
     },
     {
@@ -398,7 +398,7 @@
       "purpose": "Read controls, frameworks, evidence, and audit status.",
       "signals": ["control", "framework", "evidence", "audit", "policy", "risk", "soc 2", "iso 27001"],
       "examples": ["Vanta", "Drata", "OneTrust"],
-      "phases": ["prd", "architecture", "security", "gtm"],
+      "phases": ["prd", "architecture", "security", "launch"],
       "sensitive": false
     },
     {
@@ -407,7 +407,7 @@
       "purpose": "Read products, prices, subscriptions, and payment events; never move money without approval.",
       "signals": ["payment", "invoice", "subscription", "price", "refund", "checkout", "payout"],
       "examples": ["Stripe", "PayPal", "RevenueCat", "Adyen"],
-      "phases": ["prd", "architecture", "ship", "gtm"],
+      "phases": ["prd", "architecture", "ship", "launch"],
       "sensitive": true
     },
     {
@@ -416,7 +416,7 @@
       "purpose": "Read budgets, costs, and financial plans for business cases.",
       "signals": ["ledger", "expense", "budget", "forecast", "journal", "cost", "revenue", "investor", "fund", "cap table"],
       "examples": ["QuickBooks", "NetSuite", "Pigment"],
-      "phases": ["discovery", "gtm", "retrospective"],
+      "phases": ["discovery", "launch", "retrospective"],
       "sensitive": true
     },
     {
@@ -425,7 +425,7 @@
       "purpose": "Read contracts, terms, and policies that constrain requirements.",
       "signals": ["contract", "agreement", "clause", "terms", "signature", "nda", "policy"],
       "examples": ["DocuSign", "Ironclad"],
-      "phases": ["prd", "gtm", "security"],
+      "phases": ["prd", "launch", "security"],
       "sensitive": false
     },
     {
@@ -434,7 +434,7 @@
       "purpose": "Read and trigger approved cross-tool automations.",
       "signals": ["zap", "automation", "trigger", "action", "flow", "integration", "webhook"],
       "examples": ["Zapier", "Make", "n8n", "Power Automate"],
-      "phases": ["ship", "gtm"],
+      "phases": ["ship", "launch"],
       "sensitive": true
     },
     {
@@ -443,7 +443,7 @@
       "purpose": "Search and read public sources.",
       "signals": ["search", "fetch", "crawl", "scrape", "browse", "web"],
       "examples": ["web search", "Exa", "Tavily", "Firecrawl"],
-      "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "migration", "gtm", "retrospective", "incident"],
+      "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "migration", "launch", "retrospective", "incident"],
       "sensitive": false
     },
     {
