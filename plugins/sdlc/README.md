@@ -42,13 +42,26 @@ in their review panels. Each returns a verdict and severity-ranked findings with
 | `security-reviewer` | Designs, specifications, and code: trust boundaries, STRIDE, OWASP Top 10, data protection |
 | `ops-readiness-reviewer` | Designs, rollout plans, and service code: SLOs, alerting, failure handling, recovery, rollback |
 
-## Models
+## Model requirements
 
-The phase commands and reviewers run on whatever model your Claude Code session uses (reviewers
-inherit it). The evaluation suite is run on Claude Opus. `--depth standard` and `--depth deep`
-depend on the model launching the review panel as independent subagents; in testing, Claude Haiku
-skipped the panel and reviewed its own draft instead, so use Sonnet or Opus for those depths. The
-review summary in each artifact states how each reviewer actually ran.
+The phase commands and reviewers run on whatever model your session uses; reviewers inherit it.
+What matters is capability, not a particular model:
+
+- **All depths**: reliable tool use and instruction following across a long, multi-step process.
+- **`--depth standard` and `--depth deep`**: the ability to launch the review panel as
+  independent subagents and wait for them. A model that skips this falls back to reviewing its own
+  draft; the review summary in each artifact states how each reviewer actually ran, so a reduced
+  review is visible rather than silent.
+
+### Tested with
+
+| Model | Quick | Standard | Deep | Notes |
+|---|---|---|---|---|
+| Claude Opus 5.5 | Passes | Passes | Not yet tested | Used for the evaluation suite |
+| Claude Sonnet 5.5 | Not yet tested | Passes (wiring checks) | Not yet tested | |
+| Claude Haiku 5.5 | Not yet tested | Does not run the panel | Not yet tested | Skipped the review subagents in testing |
+
+Results come from the evaluation suite in `evals/`; other models and providers are untested.
 
 ## Status
 
