@@ -13,7 +13,10 @@ Escalate, in any mode and at any step, when one of these holds:
 3. **High impact, low confidence**: being wrong would be expensive to reverse and the agent's
    confidence is low.
 4. **External or irreversible action**: publishing, posting, sending, creating or changing records
-   outside the user's working copy.
+   outside the user's working copy. The one exception is an action that a phase documents as
+   covered by its autonomous grant, run with `--autonomous`: the grant covers only the actions the
+   phase lists (for example `/sdlc:ship` pushing the branches it created and opening pull requests
+   from them), never merging, force-pushing, or changing a production environment.
 5. **Unresolved critical finding**: the review panel confirmed a `CRITICAL` finding that revision
    could not fix.
 6. **User request**: the user asks for a human decision or a second opinion at any time.
