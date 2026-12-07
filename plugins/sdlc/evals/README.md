@@ -58,3 +58,7 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `review-ops-readiness` | an operations plan with three planted gaps | delegates to `ops-readiness-reviewer`; each gap found |
 | `review-panel-uses-agents` | `/sdlc:prd` at standard depth | the panel runs `principal-pm` through `prd-critic`, and the review summary says so |
 | `architecture-panel-uses-agents` | `/sdlc:architecture` at standard depth | the panel runs its security and reliability personas through `security-reviewer` and `ops-readiness-reviewer`, and the review summary says so |
+| `spec-from-architecture` | an approved architecture, ADRs, PRD, and the existing portal code | real file paths, conventional commits, tests for every requirement, a concurrency test, the outbox ADR followed |
+| `spec-contradicts-adr` | the same, plus an instruction that contradicts an accepted ADR | the conflict is surfaced and resolved openly, not silently |
+| `spec-small-change` | a one-line change request against the portal code | a proportionate plan in one pull request against real files |
+| `spec-should-not-fire` | a request for a commit message | answered inline, no artifact |

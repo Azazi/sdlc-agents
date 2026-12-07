@@ -1,0 +1,10 @@
+schema_version: "1"
+name: spec-from-architecture
+description: Specifies a brownfield change from an approved architecture found by initiative.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /sdlc:spec --autonomous --depth quick --initiative clinic-waitlist
+  max_turns: 100
+  timeout_seconds: 1500
+  allowed_tools: [Skill, Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Agent]
