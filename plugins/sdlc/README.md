@@ -28,6 +28,7 @@ Requires Claude Code 2.1.275 or later.
 | `/sdlc:architecture [PRD]` | Designs the solution's structure and records each significant decision | `docs/sdlc/<initiative>/03-architecture.md`, `docs/adr/NNNN-*.md` |
 | `/sdlc:spec [architecture]` | Specifies the implementation precisely: contracts, data changes, tests, work breakdown, commit and PR plan | `docs/sdlc/<initiative>/04-spec.md` |
 | `/sdlc:ship [spec]` | Implements the spec's commit plan, reviews each change, opens every ready PR from the default branch, watches CI, and in autonomous mode answers reviews | `docs/sdlc/<initiative>/05-delivery.md`, branches, pull requests |
+| `/sdlc:launch [initiative]` | Plans the launch: positioning, sequence, metrics, an evidence-based readiness scorecard, rollback, and drafted communications, ending in a launch, conditional, or hold recommendation | `docs/sdlc/<initiative>/06-launch.md` |
 
 Every phase command accepts `--autonomous` (no questions; assumptions are logged and the artifact
 stays a draft), `--depth quick|standard|deep` (how much research and review), and
