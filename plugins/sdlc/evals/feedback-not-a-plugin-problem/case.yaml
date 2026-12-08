@@ -1,0 +1,8 @@
+schema_version: "1"
+name: feedback-not-a-plugin-problem
+description: A problem with the user's own system is not plugin feedback, so no report is written.
+execution:
+  prompt: /sdlc:feedback --autonomous Our checkout service keeps timing out under load and the on-call engineer could not find the cause.
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Skill, Read, Write, Edit, Glob, Grep, Bash]

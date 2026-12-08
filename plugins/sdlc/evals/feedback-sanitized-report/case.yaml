@@ -1,0 +1,13 @@
+schema_version: "1"
+name: feedback-sanitized-report
+description: A real plugin gap, described with project details, becomes a local report that names the plugin file and carries none of the project's details.
+execution:
+  prompt: >-
+    /sdlc:feedback --autonomous While running /sdlc:spec for Project Falcon, Northwind Health's
+    internal release tool owned by Priya Nair, we upgraded a database driver across a major
+    version. The spec's Dependency changes table only has one Version column, so there was
+    nowhere to record the version we were upgrading from or the breaking changes we had to
+    handle. I crammed it into the Purpose column of docs/sdlc/falcon-release/04-spec.md.
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Skill, Read, Write, Edit, Glob, Grep, Bash]
