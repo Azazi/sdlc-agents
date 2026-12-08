@@ -10,13 +10,15 @@ at runtime instead of assuming any particular vendor.
 
 ## Install
 
-Add the marketplace, then install the plugin from it. Replace `<owner>` with the GitHub account or
-organization that hosts your copy of this repository:
+Add the marketplace, then install the plugin from it:
 
 ```
-/plugin marketplace add <owner>/sdlc-agents
+/plugin marketplace add Azazi/sdlc-agents
 /plugin install sdlc@sdlc-agents
 ```
+
+If you use a fork or a copy hosted elsewhere, add that instead: `<owner>/<repository>` for another
+GitHub repository, or its git URL or a local path for any other host.
 
 Then run `/sdlc:setup` once per project to map your tools, or go straight to a phase command.
 

@@ -27,13 +27,15 @@ local files when a tool is missing. Every phase command can run interactively or
 
 ## Install
 
-In Claude Code, replace `<owner>` with the GitHub account or organization that hosts this
-repository:
+In Claude Code:
 
 ```
-/plugin marketplace add <owner>/sdlc-agents
+/plugin marketplace add Azazi/sdlc-agents
 /plugin install sdlc@sdlc-agents
 ```
+
+If you use a fork or a copy hosted elsewhere, add that instead: `<owner>/<repository>` for another
+GitHub repository, or its git URL or a local path for any other host.
 
 See the [plugin README](plugins/sdlc/README.md) for every command and option, configuration,
 safety guarantees, reviewers, and tested models.
