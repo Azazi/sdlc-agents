@@ -31,6 +31,7 @@ Requires Claude Code 2.1.275 or later.
 | `/sdlc:launch [initiative]` | Plans the launch: positioning, sequence, metrics, an evidence-based readiness scorecard, rollback, and drafted communications, ending in a launch, conditional, or hold recommendation | `docs/sdlc/<initiative>/06-launch.md` |
 | `/sdlc:retrospective [initiative]` | Reviews a launch against its metrics and guardrails, blamelessly, and turns what it finds into a scored iteration plan and owned actions, ending in a scale, iterate, pivot, or sunset recommendation | `docs/sdlc/<initiative>/07-retrospective.md` |
 | `/sdlc:incident [symptoms or incident document]` | Works a production incident in one blameless document: while live, a sourced timeline, ranked hypotheses with read-only diagnostics, reversible mitigations for a human to run, and status update drafts; once resolved, the postmortem with a systemic root cause and owned actions | `docs/sdlc/incidents/<YYYY-MM-DD>-<title>.md` |
+| `/sdlc:feedback [what went wrong]` | Reports a problem with this plugin to its maintainers as a generic report with no project details; you choose to file it as an issue, open it in the browser, or keep it locally | an issue, a pre-filled issue link, or `docs/sdlc/plugin-feedback.md` |
 
 Every phase command accepts `--autonomous` (no questions; assumptions are logged and the artifact
 stays a draft), `--depth quick|standard|deep` (how much research and review), and
