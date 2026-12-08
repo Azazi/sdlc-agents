@@ -40,6 +40,19 @@ any secret or personal data. Rewrite such details generically, for example "an i
 command-line tool" instead of its name. If the report cannot be written without project details,
 do not write it.
 
+## Offering it at the end of a run
+
+Every phase and delivery run ends by checking this, unless `plugin_feedback.offer` is `false` in
+`.sdlc/config.yaml` (it is on by default):
+
+1. If nothing in this run is a signal from the list above, say nothing.
+2. Otherwise draft one report for the strongest signal and run the project-details check.
+3. **Interactive**: after the run's own summary, offer it in one line, for example "This run hit
+   a gap in the plugin's spec template; want to see a report for its maintainers?". On yes,
+   continue as below; on no, drop it. Ask at most once per run.
+4. **Autonomous**: append it to the local file as below and add one line about it to the final
+   summary.
+
 ## Where it goes
 
 Resolve the plugin's repository, in order:
