@@ -10,11 +10,15 @@ at runtime instead of assuming any particular vendor.
 
 ## Install
 
-Replace `<owner>` with the GitHub account or organization that hosts your copy of this repository:
+Add the marketplace, then install the plugin from it. Replace `<owner>` with the GitHub account or
+organization that hosts your copy of this repository:
 
 ```
-/plugin install sdlc --marketplace <owner>/sdlc-agents
+/plugin marketplace add <owner>/sdlc-agents
+/plugin install sdlc@sdlc-agents
 ```
+
+Then run `/sdlc:setup` once per project to map your tools, or go straight to a phase command.
 
 Requires Claude Code 2.1.275 or later.
 
