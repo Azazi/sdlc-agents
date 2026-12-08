@@ -61,6 +61,11 @@ Implementation-level decisions only; anything architectural cites its ADR or bec
 SDL, JSON Schema, or a typed signature), either inline or as a file path. Field-level types,
 required fields, validation rules, error responses, idempotency, pagination, and versioning.>
 
+<For each screen added or changed: its states (empty, loading, error, success), the label of
+every control, keyboard access and focus order, and how errors and state changes are announced
+to assistive technology. Follow the project's design system and accessibility standard if it has
+one; otherwise target WCAG 2.2 AA.>
+
 ## Data model changes
 
 <Schema changes with types, constraints, and indexes; each index justified by a named access
@@ -100,6 +105,8 @@ rollback stops being possible.>
 |---|---|---|---|
 
 Every PRD acceptance scenario in scope maps to at least one automated test.
+When a user interface changes, include automated accessibility checks for each new or changed
+screen and the manual keyboard and screen reader cases that automation cannot cover.
 
 ## Rollout and migration
 

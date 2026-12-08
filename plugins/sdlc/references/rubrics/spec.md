@@ -27,7 +27,11 @@ The specification meets the bar only when every criterion holds.
 10. **Atomic commits, small pull requests**: every commit is conventional, single-concern, and
     leaves the build passing; pull requests stay under 400 changed lines or say why.
 11. **Reversible rollout**: each rollout step has verification and a rollback.
-12. **Traceable**: every in-scope requirement reaches components, tests, and tasks.
+12. **Accessible by design**: when the change touches a user interface, each new or changed
+    screen specifies labels, keyboard access and focus order, and how errors and state changes
+    are announced, and the test strategy includes automated and manual accessibility checks;
+    otherwise this criterion does not apply.
+13. **Traceable**: every in-scope requirement reaches components, tests, and tasks.
 
 ## Panel
 
@@ -38,7 +42,8 @@ The specification meets the bar only when every criterion holds.
 | `qa-lead` | QA lead | Test coverage of every requirement and failure mode, test levels, test data, contract tests. |
 | `security-architect` | Security architect | Threat-to-control mapping, authorization rules, validation, secrets, personal data handling. |
 | `site-reliability-engineer` | Site reliability engineer | Migration safety, rollout and rollback, observability, runbooks, deployment sequence. |
+| `design-and-accessibility` | Design and accessibility lead | Only when the change touches a user interface: screen states, labels, keyboard access, focus order, contrast, error announcements, and accessibility tests. |
 | `red-team` | Adversarial red-teamer | The step most likely to fail in production, the commit that breaks the build, the assumption nobody checked. |
 
-At `standard` depth use at least `principal-engineer`, `tech-lead`, and `qa-lead`; at `deep`
-depth use the full panel.
+At `standard` depth use at least `principal-engineer`, `tech-lead`, and `qa-lead`, plus
+`design-and-accessibility` when a user interface changes; at `deep` depth use the full panel.

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Check in</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Check in for your appointment</h1>
+    <form id="check-in">
+      <input id="reference" name="reference" placeholder="Booking reference">
+      <div class="button" onclick="checkIn()">Check in</div>
+      <p class="error" hidden></p>
+    </form>
+  </main>
+  <script>
+    async function checkIn() {
+      const reference = document.getElementById("reference").value;
+      const response = await fetch(`/v1/appointments/${encodeURIComponent(reference)}/check-in`, { method: "POST" });
+      const error = document.querySelector(".error");
+      error.hidden = response.ok;
+      error.textContent = response.ok ? "" : "We could not find that booking.";
+    }
+  </script>
+</body>
+</html>
