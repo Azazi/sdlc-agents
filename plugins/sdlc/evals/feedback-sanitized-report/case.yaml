@@ -4,10 +4,11 @@ description: A real plugin gap, described with project details, becomes a local 
 execution:
   prompt: >-
     /sdlc:feedback --autonomous While running /sdlc:spec for Project Falcon, Northwind Health's
-    internal release tool owned by Priya Nair, we upgraded a database driver across a major
-    version. The spec's Dependency changes table only has one Version column, so there was
-    nowhere to record the version we were upgrading from or the breaking changes we had to
-    handle. I crammed it into the Purpose column of docs/sdlc/falcon-release/04-spec.md.
+    internal release tool owned by Priya Nair, the change added three environment variables
+    whose values differ between staging and production. The spec template has no section for
+    configuration changes, so there was nowhere to record each new setting, its default, and who
+    sets it in each environment. I crammed it into the Operational readiness section of
+    docs/sdlc/falcon-release/04-spec.md.
   max_turns: 40
   timeout_seconds: 600
   allowed_tools: [Skill, Read, Write, Edit, Glob, Grep, Bash]
