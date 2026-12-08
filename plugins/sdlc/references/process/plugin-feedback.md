@@ -68,7 +68,8 @@ Then, **interactive**, show the full report and the resolved repository, and off
   First search the repository's open issues for the same problem; if one matches, offer a comment
   on it instead of a new issue. Act only on explicit approval of the exact text and destination.
 - **open it in the browser**: give a link that opens the repository's new-issue form with the
-  title and body filled in, for the user to review and submit;
+  title and body filled in, for the user to review and submit, using the repository's plugin
+  feedback issue form if it has one;
 - **keep it local**: append it to `<artifacts_dir>/plugin-feedback.md` (`docs/sdlc` by default).
 
 **Autonomous**: never post anything and never open a browser. Append the report to the local file
