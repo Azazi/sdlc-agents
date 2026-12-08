@@ -27,7 +27,11 @@ The document meets the bar only when every criterion holds.
    defined before build.
 10. **Decisions recorded**: each significant decision has an ADR with real alternatives and
     consequences, numbered after the existing ADRs.
-11. **Right altitude**: no class designs, field-level schemas, or task breakdowns; those belong to
+11. **Safe transition**: when the design replaces or moves an existing system, the strategy is
+    chosen against alternatives, every phase has entry and exit gates and a rollback or an
+    approved point of no return, data migration is validated, and the old system has a
+    decommissioning plan.
+12. **Right altitude**: no class designs, field-level schemas, or task breakdowns; those belong to
     the technical specification.
 
 ## Panel
@@ -36,7 +40,7 @@ The document meets the bar only when every criterion holds.
 |---|---|---|
 | `principal-architect` | Principal architect | Fit to the drivers, decomposition and boundaries, proportionality, consistency with the existing system, quality of the ADRs. |
 | `security-architect` | Security architect | Trust boundaries, authentication and authorization, threat model coverage, data protection, secrets, supply chain. |
-| `site-reliability-engineer` | Site reliability engineer | Failure modes, SLOs and alerting, capacity arithmetic, deployment and rollback, operational load on the team. |
+| `site-reliability-engineer` | Site reliability engineer | Failure modes, SLOs and alerting, capacity arithmetic, deployment and rollback, transition gates and cutover, operational load on the team. |
 | `data-architect` | Data architect | Aggregate and ownership boundaries, store choice against access patterns, consistency, retention, schema evolution. |
 | `api-designer` | API designer | Interface style per consumer, error model, versioning, idempotency, pagination, contract stability. |
 | `cost-analyst` | Cost analyst | Run cost at launch and at target scale, cost drivers, cheaper designs that meet the same drivers. |

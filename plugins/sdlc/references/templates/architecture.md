@@ -110,6 +110,30 @@ cost and team capability addressed in its ADR.
 - **Cost**: <order-of-magnitude monthly run cost at launch and at the PRD's target scale>
 - **Deployment and rollout**: <environments, progressive delivery, rollback>
 
+## Transition plan
+
+`Not applicable: <reason>` unless this design replaces, re-platforms, or moves an existing system.
+
+- **Strategy**: <strangler fig, big bang, or parallel run for systems; lift-and-shift,
+  re-platform, or re-architect for infrastructure>, because <reason>, rejecting <the others and
+  why>
+- **Coexistence**: <how old and new run side by side: routing, synchronization, and which side is
+  the source of truth for each data set in each phase>
+- **Data migration**: <extraction, transformation, validation by counts, checksums, or
+  reconciliation, and cutover, with the write freeze or downtime it needs, if any>
+- **Traffic migration**: <flags, routing, and percentage steps>
+- **Target infrastructure**: <network, security and access, and environments; `Not applicable`
+  when the infrastructure does not change>
+- **Transition cost**: <current, during transition with both running, and target, per month>
+- **Decommissioning**: <what is retired, when, and the evidence that it is safe to retire>
+
+| Phase | Scope | Entry gate | Exit criteria | Rollback | Effort |
+|---|---|---|---|---|---|
+
+Every phase is reversible until its exit criteria are met, or states the point of no return and
+who approves passing it. Mark the critical path across phases. Each phase becomes one or more
+`/sdlc:spec` runs.
+
 ## Requirement coverage
 
 | Requirement | Satisfied by | How |

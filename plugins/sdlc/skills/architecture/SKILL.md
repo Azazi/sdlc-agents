@@ -1,6 +1,6 @@
 ---
 name: architecture
-description: Turn an approved PRD or a set of requirements into an architecture document (drivers, components, critical journeys with failure paths, interfaces, data, technology choices, security, observability, capacity, cost, requirement coverage) plus one ADR per significant decision.
+description: Turn an approved PRD or a set of requirements into an architecture document (drivers, components, critical journeys with failure paths, interfaces, data, technology choices, security, observability, capacity, cost, requirement coverage, and a phased transition plan when it replaces or moves an existing system) plus one ADR per significant decision. Use it for migrations and modernization too.
 argument-hint: "<PRD, requirements, file, URL, or issue> [--autonomous] [--depth quick|standard|deep] [--initiative <slug>]"
 disable-model-invocation: true
 ---
@@ -37,6 +37,8 @@ Run [the phase loop](${CLAUDE_PLUGIN_ROOT}/references/process/phase-loop.md) wit
   6. the team: size, skills, and operational maturity;
   7. the budget envelope for running the system;
   8. greenfield or brownfield, and where the existing code and decisions live.
+  9. whether this replaces, re-platforms, or moves an existing system, and the constraints on the
+     move: downtime, data integrity, regulation, deadlines.
 
 ## Phase guidance
 
@@ -59,6 +61,13 @@ Run [the phase loop](${CLAUDE_PLUGIN_ROOT}/references/process/phase-loop.md) wit
   target exceeds what the budget and team can operate), mark the affected requirements `Not met`
   in Requirement coverage, lay out the trade-off options, and follow the escalation process. Never
   claim a target the design cannot reach.
+- **Plan the transition.** When the design replaces or moves an existing system, fill the
+  Transition plan: choose the strategy against its alternatives (with an ADR), keep every phase
+  reversible until its exit criteria are met, validate data before each cutover, and plan the old
+  system's retirement. For a move without redesign, such as a lift-and-shift, keep the design
+  sections short by pointing to Current state, and put the substance in the target
+  infrastructure, cost, and the transition plan. Drivers such as a contract end date stand in for
+  missing product requirements.
 - **Write the ADRs.** One per significant decision, numbered after the highest existing ADR in the
   project's ADR directory (default `docs/adr/`), status `Proposed`. Match the project's existing
   ADR format if it has one. Never edit an accepted ADR except to mark it superseded.
