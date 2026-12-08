@@ -1,0 +1,50 @@
+name: Plugin feedback
+description: A skill, template, rubric, or reviewer in the sdlc plugin did not fit or got something wrong.
+title: "<skill>: <the problem in a few words>"
+labels: [plugin-feedback]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Describe the plugin, not your project. Leave out names of your organization, product,
+        people, customers, or systems, and any code, paths, excerpts, metrics, secrets, or
+        personal data. `/sdlc:feedback` drafts this report for you.
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and phase
+      placeholder: "spec, step 5 of the phase loop"
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Plugin file
+      description: The template section, rubric criterion, or process step involved, by path and heading.
+      placeholder: "references/templates/spec.md, Dependency changes"
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: A concrete change to the named plugin file.

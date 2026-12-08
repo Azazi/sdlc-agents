@@ -9,6 +9,8 @@ user's project; those belong in the project's own artifacts and trackers.
 Report only a defect or gap in the plugin, backed by what happened in this session:
 
 - the user overrode or rewrote a template section because it did not fit;
+- you worked around a template yourself: added a section or column it lacks, or put content in a
+  field meant for something else;
 - a review finding matched no rubric criterion, or a criterion was impossible to apply;
 - a required fact kept coming back unknown, or the skill asked for something the user had
   already given;
@@ -40,6 +42,24 @@ any secret or personal data. Rewrite such details generically, for example "an i
 command-line tool" instead of its name. If the report cannot be written without project details,
 do not write it.
 
+## When the user remarks on the plugin during a run
+
+Acknowledge it in a few words, add it to your task list (so it survives a long session), and keep
+working on the phase. Do not draft or file anything then; it is handled at the end of the run.
+
+## Offering it at the end of a run
+
+Every phase and delivery run ends by checking this, unless `plugin_feedback.offer` is `false` in
+`.sdlc/config.yaml` (it is on by default):
+
+1. If nothing in this run is a signal from the list above, say nothing.
+2. Otherwise draft one report for the strongest signal and run the project-details check.
+3. **Interactive**: after the run's own summary, offer it in one line, for example "This run hit
+   a gap in the plugin's spec template; want to see a report for its maintainers?". On yes,
+   continue as below; on no, drop it. Ask at most once per run.
+4. **Autonomous**: append it to the local file as below and add one line about it to the final
+   summary.
+
 ## Where it goes
 
 Resolve the plugin's repository, in order:
@@ -55,7 +75,8 @@ Then, **interactive**, show the full report and the resolved repository, and off
   First search the repository's open issues for the same problem; if one matches, offer a comment
   on it instead of a new issue. Act only on explicit approval of the exact text and destination.
 - **open it in the browser**: give a link that opens the repository's new-issue form with the
-  title and body filled in, for the user to review and submit;
+  title and body filled in, for the user to review and submit, using the repository's plugin
+  feedback issue form if it has one;
 - **keep it local**: append it to `<artifacts_dir>/plugin-feedback.md` (`docs/sdlc` by default).
 
 **Autonomous**: never post anything and never open a browser. Append the report to the local file

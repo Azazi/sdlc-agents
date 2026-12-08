@@ -84,6 +84,9 @@ custom_capabilities:              # project-specific capabilities from step 4
 excluded_tools: []                # tools the user chose not to let agents use
 publish:
   default_destination: local      # local | doc_store | issue_tracker
+plugin_feedback:
+  offer: true                     # false stops agents offering plugin feedback at the end of a run
+  repository: null                # where reports go; null uses the plugin's marketplace source
 ```
 
 Never write credentials, tokens, secret values, or URLs containing secrets to this file. It

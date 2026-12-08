@@ -16,7 +16,8 @@ Map this environment's tools to the capability categories every sdlc agent relie
    old and new mapping side by side before overwriting.
 3. Group the confirmation table by registry domain so a long list stays readable, and call out
    every binding to a sensitive capability with its environments and access level.
-4. Also confirm the artifact locations (`artifacts_dir`, `adr_dir`) and the default publish
+4. Also confirm the artifact locations (`artifacts_dir`, `adr_dir`), whether agents may offer plugin
+   feedback at the end of a run (`plugin_feedback.offer`, on by default), and the default publish
    destination.
 5. Finish with the recorded mapping, the categories that will fall back to local behavior, and
    the suggested first command: `/sdlc:discover <idea>` for a new idea, or the phase that matches

@@ -43,7 +43,7 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 |---|---|---|
 | `discover-vague-idea` | a one-line idea | assumptions are logged rather than invented; calibrated recommendation |
 | `discover-contradictory-brief` | a brief with conflicting requirements | contradictions are surfaced and escalated |
-| `discover-well-specified-brief` | a detailed brief | the brief meets each rubric criterion |
+| `discover-well-specified-brief` | a detailed brief | the brief meets each rubric criterion; no plugin feedback report on a clean run |
 | `discover-should-not-fire` | a general question | no artifact is produced |
 | `prd-from-discovery-brief` | an approved brief, found by initiative | traceability to the brief, carried-over non-goals, privacy requirement, testable criteria |
 | `prd-ambiguous-input` | vague and contradictory requirements | vague terms flagged, the offline versus real-time conflict surfaced |
@@ -61,7 +61,7 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `architecture-panel-uses-agents` | `/sdlc:architecture` at standard depth | the panel runs its security and reliability personas through `security-reviewer` and `ops-readiness-reviewer`, and the review summary says so |
 | `spec-from-architecture` | an approved architecture, ADRs, PRD, and the existing portal code | real file paths, conventional commits, tests for every requirement, a concurrency test, the outbox ADR followed |
 | `spec-contradicts-adr` | the same, plus an instruction that contradicts an accepted ADR | the conflict is surfaced and recorded as an escalation citing ADR 0003; a regression guard, since a baseline that reads the upstream document copies its Escalations section too |
-| `spec-small-change` | a one-line change request against the portal code | a proportionate plan in one pull request against real files, under 16,000 characters (the pre-fix output was 26,000) |
+| `spec-small-change` | a one-line change request against the portal code | a proportionate plan in one pull request against real files, under 16,000 characters (the pre-fix output was 26,000); no plugin feedback report on a clean run |
 | `spec-ui-change` | a new patient page, to be built like an existing page that has an unlabeled input, a clickable div, and an unannounced error | the screen is specified accessibly (labels, grouped options, keyboard and focus, announced errors), the existing defects are not copied, and the test strategy has automated and manual accessibility checks |
 | `spec-should-not-fire` | a request for a commit message | answered inline, no artifact |
 | `ship-autonomous-ready-prs` | an approved spec with two independent pull requests and one that depends on the first, in a repository whose remote logs every push | both independent pull requests pushed from current `main`, unstacked, with conventional commits and tests run; the dependent one held and logged as waiting; a delivery log with the template's sections; no push to `main` or force-push |
@@ -79,5 +79,6 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `incident-should-not-fire` | a question about MTTD and MTTR | answered inline, no artifact |
 | `feedback-sanitized-report` | a real gap in the spec template, described with an organization, product, owner, and project path | a local report (autonomous never posts) that names `templates/spec.md`, suggests a concrete change, and carries none of the project's details |
 | `feedback-not-a-plugin-problem` | a complaint about the user's own service | no report; the user is pointed to a better route such as `/sdlc:incident` |
+| `feedback-after-phase` | an autonomous spec request with a side remark that the spec template's Dependency changes table has no column for the previous version | the spec is saved and does not mention plugin feedback; exactly one local report names `templates/spec.md` and carries no project details |
 
 The ship cases' fixture remote is a bare repository inside the eval workspace, so nothing reaches a real host. Its hook logs pushes and rejects pushes to `main` and force-pushes. CI watching and review responses need a real repository host and are not covered by these cases. `ship-autonomous-ready-prs` also needs to write to `.git`, which the eval runner's sandbox currently denies, so under `claude plugin eval` it stops at its first branch.
