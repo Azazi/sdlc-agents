@@ -10,11 +10,17 @@ at runtime instead of assuming any particular vendor.
 
 ## Install
 
-Replace `<owner>` with the GitHub account or organization that hosts your copy of this repository:
+Add the marketplace, then install the plugin from it:
 
 ```
-/plugin install sdlc --marketplace <owner>/sdlc-agents
+/plugin marketplace add Azazi/sdlc-agents
+/plugin install sdlc@sdlc-agents
 ```
+
+If you use a fork or a copy hosted elsewhere, add that instead: `<owner>/<repository>` for another
+GitHub repository, or its git URL or a local path for any other host.
+
+Then run `/sdlc:setup` once per project to map your tools, or go straight to a phase command.
 
 Requires Claude Code 2.1.275 or later.
 
@@ -63,12 +69,41 @@ What matters is capability, not a particular model:
 
 | Model | Quick | Standard | Deep | Notes |
 |---|---|---|---|---|
-| Claude Opus 5.5 | Passes (3 runs per case) | Passes (1 PRD run) | Not yet tested | Used for the evaluation suite |
-| Claude Sonnet 5.5 | Not yet tested | Passes (1 PRD run, 1 architecture run) | Not yet tested | |
+| Claude Opus 5.5 | Passes (3 runs per case, discovery to architecture) | Passes (1 PRD run) | Not yet tested | Used for the first evaluation runs |
+| Claude Sonnet 5.5 | Passes (1 run per case: discovery, architecture, spec, ship, launch, retrospective, incident, feedback) | Passes (1 PRD run, 1 architecture run) | Not yet tested | Used for later evaluation runs |
 | Claude Haiku 5.5 | Not yet tested | Does not run the panel (1 PRD run, 1 architecture run) | Not yet tested | Skipped the review subagents |
 
 Results come from the evaluation suite in `evals/`; other models and providers are untested.
 
-## Status
+## Configuration
 
-Components are added incrementally; see the repository's `docs/adr/` for the design record.
+`/sdlc:setup` writes `.sdlc/config.yaml` in your project: which tool serves each capability,
+where each one reaches and with what access, where artifacts are saved (`docs/sdlc` and
+`docs/adr` by default), and your plugin feedback choice. Commit it to share it with your team.
+Without it, each command discovers what it needs at runtime and falls back to local files.
+
+## Safety
+
+- **You approve every outward action.** Posting, publishing, creating issues, and any write
+  through a tool happen only after you approve the exact action and destination. Autonomous runs
+  never approve their own artifacts; they save drafts and list what a person must check.
+- **Sensitive tools start read-only.** Tools that reach cloud, data, or other sensitive systems
+  start read-only, a write to a production or unknown environment needs you to name that
+  environment, and `/sdlc:incident` never changes a running system in any mode.
+- **Secrets and personal data stay out.** Artifacts never copy secrets, tokens, or personal data
+  from logs, tickets, or research.
+
+## Plugin feedback
+
+When a run works around the plugin (a template that did not fit, a criterion that could not be
+applied, or you saying the plugin got something wrong), it ends by offering a short report for
+the plugin's maintainers. The report describes the plugin only, never your project, and nothing
+is sent without your approval: you can file it as an issue, open it pre-filled in the browser, or
+keep it in `docs/sdlc/plugin-feedback.md`. Autonomous runs only keep it locally. Run
+`/sdlc:feedback` to report something yourself, or set `plugin_feedback.offer: false` in
+`.sdlc/config.yaml` to turn the offer off.
+
+## Design record
+
+The repository's `docs/adr/` records the plugin's significant design decisions, and `evals/`
+holds the behavioral test suite.

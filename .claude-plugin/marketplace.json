@@ -1,14 +1,14 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "sdlc-agents",
-  "description": "Specialist agents for the software development lifecycle: discovery, product requirements, architecture, specification, delivery, and review.",
+  "description": "Specialist agents for the whole software development lifecycle: discovery, product requirements, architecture, specification, delivery, launch, retrospective, incident response, and review.",
   "owner": {
     "name": "Alaa Azazi"
   },
   "plugins": [
     {
       "name": "sdlc",
-      "description": "Lifecycle specialists that interview, research, draft, self-review, and hand off durable artifacts (discovery brief, PRD, architecture, ADRs, specs) using whatever tools your environment provides.",
+      "description": "Lifecycle specialists that interview, research, draft, self-review, and hand off durable artifacts (discovery brief, PRD, architecture and ADRs, spec, delivery log, launch plan, retrospective, incident report) using whatever tools your environment provides.",
       "source": "./plugins/sdlc",
       "category": "development"
     }
