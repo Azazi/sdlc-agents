@@ -42,6 +42,11 @@ any secret or personal data. Rewrite such details generically, for example "an i
 command-line tool" instead of its name. If the report cannot be written without project details,
 do not write it.
 
+## When the user remarks on the plugin during a run
+
+Acknowledge it in a few words, add it to your task list (so it survives a long session), and keep
+working on the phase. Do not draft or file anything then; it is handled at the end of the run.
+
 ## Offering it at the end of a run
 
 Every phase and delivery run ends by checking this, unless `plugin_feedback.offer` is `false` in
