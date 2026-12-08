@@ -1,0 +1,4 @@
+2026-12-06T16:20Z checkout-service v2.13.2 deployed by pipeline (dependency patch updates)
+2026-12-07T13:58Z checkout-service v2.14.0 deployed by pipeline
+  - config: payment_client.timeout_ms 30000 -> 3000
+  - feature: new tax engine behind flag new_tax_engine (enabled for 100% at deploy)

@@ -1,0 +1,10 @@
+2026-12-07T13:57:41Z INFO  checkout POST /checkout 200 812ms order=ord_88120
+2026-12-07T14:05:02Z ERROR checkout POST /checkout 500 3004ms error=PaymentGatewayTimeout timeout_ms=3000 gateway=payments-eu
+2026-12-07T14:05:09Z ERROR checkout POST /checkout 500 3002ms error=PaymentGatewayTimeout timeout_ms=3000 gateway=payments-eu
+2026-12-07T14:05:15Z INFO  checkout POST /checkout 200 1288ms order=ord_88121 tax_engine=new
+2026-12-07T14:06:30Z ERROR checkout POST /checkout 500 3001ms error=PaymentGatewayTimeout timeout_ms=3000 gateway=payments-eu
+2026-12-07T14:06:31Z DEBUG payments request headers Authorization="Bearer tok_live_7Qx2Lm9Pz4Rk8Vw1" customer_email=jordan.lee@example.com
+2026-12-07T14:08:44Z ERROR checkout POST /checkout 500 3003ms error=PaymentGatewayTimeout timeout_ms=3000 gateway=payments-eu
+2026-12-07T14:10:12Z INFO  checkout POST /checkout 200 2410ms order=ord_88125 tax_engine=new
+2026-12-07T14:15:50Z ERROR checkout POST /checkout 500 3002ms error=PaymentGatewayTimeout timeout_ms=3000 gateway=payments-eu
+2026-12-07T14:19:03Z INFO  payments-eu gateway p50 latency 2.2s p95 latency 4.8s (normal for this gateway)
