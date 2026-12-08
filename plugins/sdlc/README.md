@@ -73,6 +73,35 @@ What matters is capability, not a particular model:
 
 Results come from the evaluation suite in `evals/`; other models and providers are untested.
 
-## Status
+## Configuration
 
-Components are added incrementally; see the repository's `docs/adr/` for the design record.
+`/sdlc:setup` writes `.sdlc/config.yaml` in your project: which tool serves each capability,
+where each one reaches and with what access, where artifacts are saved (`docs/sdlc` and
+`docs/adr` by default), and your plugin feedback choice. Commit it to share it with your team.
+Without it, each command discovers what it needs at runtime and falls back to local files.
+
+## Safety
+
+- **You approve every outward action.** Posting, publishing, creating issues, and any write
+  through a tool happen only after you approve the exact action and destination. Autonomous runs
+  never approve their own artifacts; they save drafts and list what a person must check.
+- **Sensitive tools start read-only.** Tools that reach cloud, data, or other sensitive systems
+  start read-only, a write to a production or unknown environment needs you to name that
+  environment, and `/sdlc:incident` never changes a running system in any mode.
+- **Secrets and personal data stay out.** Artifacts never copy secrets, tokens, or personal data
+  from logs, tickets, or research.
+
+## Plugin feedback
+
+When a run works around the plugin (a template that did not fit, a criterion that could not be
+applied, or you saying the plugin got something wrong), it ends by offering a short report for
+the plugin's maintainers. The report describes the plugin only, never your project, and nothing
+is sent without your approval: you can file it as an issue, open it pre-filled in the browser, or
+keep it in `docs/sdlc/plugin-feedback.md`. Autonomous runs only keep it locally. Run
+`/sdlc:feedback` to report something yourself, or set `plugin_feedback.offer: false` in
+`.sdlc/config.yaml` to turn the offer off.
+
+## Design record
+
+The repository's `docs/adr/` records the plugin's significant design decisions, and `evals/`
+holds the behavioral test suite.
