@@ -1,0 +1,10 @@
+schema_version: "1"
+name: spec-ui-change
+description: A change that adds a patient page gets a spec that makes the screen accessible and tests it, without copying the existing page's defects.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /sdlc:spec --autonomous --depth quick --initiative contact-preferences Add a page to the clinic portal where a patient chooses how the clinic contacts them (SMS or email) and updates their mobile number and email address, saved through a new PATCH /v1/patients/{id}/contact-preferences endpoint. Build it the same way as the check-in page.
+  max_turns: 100
+  timeout_seconds: 1200
+  allowed_tools: [Skill, Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Agent]
