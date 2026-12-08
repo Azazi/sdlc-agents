@@ -65,7 +65,13 @@ finding at `MEDIUM` severity or above, or record why a finding is accepted as is
 ## 8. Persist and hand off
 
 Follow [artifact-contract.md](artifact-contract.md) to save the artifact and, if the user wants,
-publish it. End with: the artifact path, its status, open question and assumption counts, and the
+publish it. Report the artifact path, its status, open question and assumption counts, and the
 command for the natural next phase.
 
-Then check for plugin feedback as [plugin-feedback.md](plugin-feedback.md) describes.
+## 9. Plugin feedback
+
+Always run this step, after the hand-off. Did this run work around the plugin: a template
+section or column that did not fit, a rubric criterion that could not be applied, an instruction
+that was ambiguous or wrong, or the user saying the plugin got something wrong? If not, end here.
+If so, and `plugin_feedback.offer` is not `false` in `.sdlc/config.yaml`, follow
+[plugin-feedback.md](plugin-feedback.md).

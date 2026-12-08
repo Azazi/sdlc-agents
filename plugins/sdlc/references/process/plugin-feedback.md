@@ -9,6 +9,8 @@ user's project; those belong in the project's own artifacts and trackers.
 Report only a defect or gap in the plugin, backed by what happened in this session:
 
 - the user overrode or rewrote a template section because it did not fit;
+- you worked around a template yourself: added a section or column it lacks, or put content in a
+  field meant for something else;
 - a review finding matched no rubric criterion, or a criterion was impossible to apply;
 - a required fact kept coming back unknown, or the skill asked for something the user had
   already given;

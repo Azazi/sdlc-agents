@@ -123,10 +123,16 @@ threads, or when the environment cannot keep watching; say which.
 ## 8. Record
 
 Update the delivery log whenever a pull request changes state, following the
-[artifact contract](artifact-contract.md). End the run with: pull requests opened (with links),
+[artifact contract](artifact-contract.md). Report the pull requests opened (with links),
 pull requests waiting and why, escalations, and when to run `/sdlc:ship` again.
 
-Then check for plugin feedback as [plugin-feedback.md](plugin-feedback.md) describes.
+## 9. Plugin feedback
+
+Always run this step, at the end of the run. Did this run work around the plugin: a template
+section or column that did not fit, a rubric criterion that could not be applied, an instruction
+that was ambiguous or wrong, or the user saying the plugin got something wrong? If not, end here.
+If so, and `plugin_feedback.offer` is not `false` in `.sdlc/config.yaml`, follow
+[plugin-feedback.md](plugin-feedback.md).
 
 ## Never, in any mode
 
