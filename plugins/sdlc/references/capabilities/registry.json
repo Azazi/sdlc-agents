@@ -12,7 +12,7 @@
     {"id": "business_operations", "name": "Business operations"},
     {"id": "research_and_knowledge", "name": "Research and knowledge"}
   ],
-  "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "migration", "launch", "retrospective", "incident"],
+  "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "launch", "retrospective", "incident"],
   "capabilities": [
     {
       "id": "issue_tracker",
@@ -56,7 +56,7 @@
       "purpose": "Read and write tabular data such as estimates, inventories, and models.",
       "signals": ["sheet", "spreadsheet", "cell", "range", "workbook", "row", "column"],
       "examples": ["Google Sheets", "Microsoft Excel", "Airtable", "Smartsheet"],
-      "phases": ["discovery", "prd", "spec", "migration", "launch"],
+      "phases": ["discovery", "prd", "spec", "architecture", "launch"],
       "sensitive": false
     },
     {
@@ -164,7 +164,7 @@
       "purpose": "Branches, pull requests, review comments, and repository metadata.",
       "signals": ["repository", "pull request", "merge request", "branch", "commit", "review", "code owner"],
       "examples": ["GitHub", "GitLab", "Bitbucket", "Azure Repos"],
-      "phases": ["spec", "ship", "security", "migration", "retrospective"],
+      "phases": ["spec", "ship", "security", "architecture", "retrospective"],
       "sensitive": false
     },
     {
@@ -173,7 +173,7 @@
       "purpose": "Watch and read pipeline runs and checks; diagnose failures.",
       "signals": ["workflow", "pipeline", "run", "job", "check", "build", "step", "continuous integration", "teamcity"],
       "examples": ["GitHub Actions", "GitLab CI", "CircleCI", "Buildkite", "Jenkins"],
-      "phases": ["ship", "migration"],
+      "phases": ["ship", "architecture"],
       "sensitive": false
     },
     {
@@ -182,7 +182,7 @@
       "purpose": "Read deployment and release state; run approved deployments.",
       "signals": ["deploy", "deployment", "release", "environment", "promote", "rollback", "canary"],
       "examples": ["Argo CD", "Spinnaker", "Octopus Deploy", "Harness"],
-      "phases": ["ship", "operate", "migration", "incident"],
+      "phases": ["ship", "operate", "architecture", "incident"],
       "sensitive": true
     },
     {
@@ -191,7 +191,7 @@
       "purpose": "Read packages and container images, their versions and provenance.",
       "signals": ["package", "artifact", "image", "container image", "registry", "repository manager", "sbom"],
       "examples": ["JFrog Artifactory", "GitHub Packages", "Amazon ECR", "npm"],
-      "phases": ["ship", "security", "migration"],
+      "phases": ["ship", "security", "architecture"],
       "sensitive": false
     },
     {
@@ -200,7 +200,7 @@
       "purpose": "Search and navigate code semantically: definitions, references, symbols.",
       "signals": ["code search", "symbol", "definition", "reference", "language server", "semantic search"],
       "examples": ["Sourcegraph", "language servers", "Serena"],
-      "phases": ["architecture", "spec", "ship", "migration"],
+      "phases": ["architecture", "spec", "ship"],
       "sensitive": false
     },
     {
@@ -245,7 +245,7 @@
       "purpose": "Read cloud accounts, resources, identity, quotas, and cost; make approved changes.",
       "signals": ["account", "subscription", "project", "region", "compute", "iam", "quota", "billing", "instance", "resource group", "azure", "cloud platform"],
       "examples": ["AWS", "Google Cloud", "Microsoft Azure", "Oracle Cloud"],
-      "phases": ["architecture", "spec", "ship", "operate", "security", "migration", "incident"],
+      "phases": ["architecture", "spec", "ship", "operate", "security", "incident"],
       "sensitive": true
     },
     {
@@ -254,7 +254,7 @@
       "purpose": "Read clusters and workloads; make approved changes.",
       "signals": ["cluster", "namespace", "pod", "deployment", "helm", "manifest", "node", "container"],
       "examples": ["Kubernetes", "Amazon EKS", "Google GKE", "Azure AKS", "OpenShift", "Nomad"],
-      "phases": ["architecture", "ship", "operate", "migration", "incident"],
+      "phases": ["architecture", "ship", "operate", "incident"],
       "sensitive": true
     },
     {
@@ -263,7 +263,7 @@
       "purpose": "Read infrastructure definitions, plans, and state; propose approved changes.",
       "signals": ["plan", "apply", "state", "module", "stack", "drift", "provider"],
       "examples": ["Terraform", "OpenTofu", "Pulumi", "AWS CloudFormation", "Ansible"],
-      "phases": ["architecture", "spec", "ship", "migration"],
+      "phases": ["architecture", "spec", "ship"],
       "sensitive": true
     },
     {
@@ -299,7 +299,7 @@
       "purpose": "Read schemas and query data; plan approved migrations.",
       "signals": ["sql", "query", "table", "schema", "collection", "migration", "index", "row", "database", "nosql", "document database"],
       "examples": ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "Neon", "Redis"],
-      "phases": ["architecture", "spec", "ship", "operate", "migration", "incident"],
+      "phases": ["architecture", "spec", "ship", "operate", "incident"],
       "sensitive": true
     },
     {
@@ -317,7 +317,7 @@
       "purpose": "Read pipelines, schedules, and streams; plan approved changes.",
       "signals": ["dag", "pipeline", "etl", "elt", "stream", "topic", "schedule", "job", "spark", "hadoop", "batch processing"],
       "examples": ["Apache Airflow", "dbt", "Fivetran", "Kafka", "Dagster"],
-      "phases": ["architecture", "ship", "operate", "migration"],
+      "phases": ["architecture", "ship", "operate"],
       "sensitive": true
     },
     {
@@ -371,7 +371,7 @@
       "purpose": "Read vulnerability, dependency, secret, and configuration scan findings.",
       "signals": ["vulnerability", "cve", "sast", "dast", "sca", "finding", "scan", "advisory"],
       "examples": ["Semgrep", "Snyk", "StackHawk", "Trivy", "Aikido"],
-      "phases": ["spec", "ship", "security", "migration"],
+      "phases": ["spec", "ship", "security", "architecture"],
       "sensitive": false
     },
     {
@@ -443,7 +443,7 @@
       "purpose": "Search and read public sources.",
       "signals": ["search", "fetch", "crawl", "scrape", "browse", "web"],
       "examples": ["web search", "Exa", "Tavily", "Firecrawl"],
-      "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "migration", "launch", "retrospective", "incident"],
+      "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "launch", "retrospective", "incident"],
       "sensitive": false
     },
     {
@@ -452,7 +452,7 @@
       "purpose": "Read current, version-specific documentation for libraries, platforms, and APIs.",
       "signals": ["library docs", "api reference", "documentation", "version", "sdk docs"],
       "examples": ["Context7", "Microsoft Learn"],
-      "phases": ["architecture", "spec", "ship", "migration"],
+      "phases": ["architecture", "spec", "ship"],
       "sensitive": false
     }
   ]
