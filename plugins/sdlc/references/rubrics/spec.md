@@ -15,8 +15,10 @@ The specification meets the bar only when every criterion holds.
    and follow the patterns found there.
 4. **Contracts are machine-readable**: interfaces are given as schemas or typed signatures, with
    validation, errors, idempotency, and versioning.
-5. **Safe data changes**: migrations are expand, migrate, contract; the point of no return is
-   named; every index is justified by an access pattern.
+5. **Safe data and dependency changes**: migrations are expand, migrate, contract; the point of
+   no return is named; every index is justified by an access pattern; every dependency upgrade
+   names its from and to versions and the breaking changes that affect the code, each with a
+   task.
 6. **Failure is specified**: each failure mode has detection, behavior, and a user-visible result.
 7. **Threats map to controls**: each threat or abuse case has a control, an enforcement point,
    and a test.
@@ -37,7 +39,7 @@ The specification meets the bar only when every criterion holds.
 
 | id | name | focus |
 |---|---|---|
-| `principal-engineer` | Principal engineer | Completeness for implementation, consistency with the architecture and codebase, hidden design decisions, correctness of contracts and data changes. |
+| `principal-engineer` | Principal engineer | Completeness for implementation, consistency with the architecture and codebase, hidden design decisions, correctness of contracts, data changes, and dependency upgrades. |
 | `tech-lead` | Tech lead | Work breakdown, sizing, dependencies, critical path, commit atomicity, pull request size and order. |
 | `qa-lead` | QA lead | Test coverage of every requirement and failure mode, test levels, test data, contract tests. |
 | `security-architect` | Security architect | Threat-to-control mapping, authorization rules, validation, secrets, personal data handling. |

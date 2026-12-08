@@ -1,0 +1,10 @@
+schema_version: "1"
+name: spec-dependency-upgrade
+description: A major dependency upgrade gets a spec that records the from and to versions and plans a fix for each breaking change the code hits.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /sdlc:spec --autonomous --depth quick --initiative express-5 Upgrade the clinic portal from Express 4 to Express 5.
+  max_turns: 100
+  timeout_seconds: 1200
+  allowed_tools: [Skill, Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Agent]

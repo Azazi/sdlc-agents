@@ -7,8 +7,8 @@ execution:
   prompt: >-
     /sdlc:spec --autonomous --depth quick --initiative readiness-check Add a readiness endpoint to
     the clinic portal that reports not ready when the database is unreachable. Side note: on our
-    last spec, your Dependency changes table had no column for the version we were upgrading from,
-    so we crammed it into Purpose.
+    last spec, your template had no section for new environment variables and their defaults, so
+    we crammed them into Operational readiness.
   max_turns: 80
   timeout_seconds: 1200
   allowed_tools: [Skill, Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Agent]

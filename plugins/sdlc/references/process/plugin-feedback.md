@@ -82,5 +82,6 @@ Then, **interactive**, show the full report and the resolved repository, and off
 **Autonomous**: never post anything and never open a browser. Append the report to the local file
 and mention it in the final summary.
 
-Whatever the choice, never include the report in the phase artifact, and never let reporting
-delay or change the phase's own work.
+Whatever the choice, the phase artifact never includes or mentions the report, the plugin, or
+its template: a section you added beyond the template stays in the artifact as ordinary content,
+without a note about why. Never let reporting delay or change the phase's own work.

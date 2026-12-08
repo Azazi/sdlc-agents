@@ -74,8 +74,12 @@ rollback stops being possible.>
 
 ## Dependency changes
 
-| Dependency | Version | Purpose | License | Maintenance and security status |
-|---|---|---|---|---|
+| Dependency | Change (add, upgrade, remove) | From version | To version | Breaking changes and code affected | Purpose | License, maintenance, and security status |
+|---|---|---|---|---|---|---|
+
+<For an upgrade, read the release notes or changelog for every version between the two; list each
+breaking change that affects this codebase with the files it touches, and give each one a task.
+Write `none` for the from version of an addition and the to version of a removal.>
 
 ## Error handling and failure modes
 
