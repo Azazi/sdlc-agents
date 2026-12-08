@@ -67,8 +67,8 @@ What matters is capability, not a particular model:
 
 | Model | Quick | Standard | Deep | Notes |
 |---|---|---|---|---|
-| Claude Opus 5.5 | Passes (3 runs per case) | Passes (1 PRD run) | Not yet tested | Used for the evaluation suite |
-| Claude Sonnet 5.5 | Not yet tested | Passes (1 PRD run, 1 architecture run) | Not yet tested | |
+| Claude Opus 5.5 | Passes (3 runs per case, discovery to architecture) | Passes (1 PRD run) | Not yet tested | Used for the first evaluation runs |
+| Claude Sonnet 5.5 | Passes (1 run per case: discovery, architecture, spec, ship, launch, retrospective, incident, feedback) | Passes (1 PRD run, 1 architecture run) | Not yet tested | Used for later evaluation runs |
 | Claude Haiku 5.5 | Not yet tested | Does not run the panel (1 PRD run, 1 architecture run) | Not yet tested | Skipped the review subagents |
 
 Results come from the evaluation suite in `evals/`; other models and providers are untested.
