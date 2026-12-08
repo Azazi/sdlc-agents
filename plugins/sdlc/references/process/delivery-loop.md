@@ -126,6 +126,8 @@ Update the delivery log whenever a pull request changes state, following the
 [artifact contract](artifact-contract.md). End the run with: pull requests opened (with links),
 pull requests waiting and why, escalations, and when to run `/sdlc:ship` again.
 
+Then check for plugin feedback as [plugin-feedback.md](plugin-feedback.md) describes.
+
 ## Never, in any mode
 
 - merge, approve, close, or reopen a pull request;

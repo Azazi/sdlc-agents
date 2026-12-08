@@ -67,3 +67,5 @@ finding at `MEDIUM` severity or above, or record why a finding is accepted as is
 Follow [artifact-contract.md](artifact-contract.md) to save the artifact and, if the user wants,
 publish it. End with: the artifact path, its status, open question and assumption counts, and the
 command for the natural next phase.
+
+Then check for plugin feedback as [plugin-feedback.md](plugin-feedback.md) describes.
