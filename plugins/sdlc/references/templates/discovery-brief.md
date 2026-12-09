@@ -25,7 +25,9 @@ sdlc:
 
 <Two or three sentences: the problem, for whom, and why it matters now.>
 
-**Recommendation**: <Pursue | Investigate further | Stop> because <the deciding reason>.
+**Recommendation**: <Pursue | Investigate further | Stop> because <the deciding reason>. When the
+brief compares options, name the recommended option, or say that none is pre-selected and which
+evidence would separate them.
 **Confidence**: <high | medium | low>, because <what the confidence rests on>.
 
 ## Problem
@@ -63,6 +65,23 @@ Always include "do nothing" and the most common manual workaround as alternative
 - **Whitespace**: <underserved needs the landscape leaves open>
 - **Differentiation options**, ranked by defensibility then feasibility:
   1. <option>: <why defensible>, <why feasible>
+
+## Options compared
+
+<Only when the decision is to choose among several options (directions, products, or bets) rather
+than to judge one opportunity; otherwise `Not applicable: <reason>`. Include "do nothing" as an
+option.>
+
+Scores run from 0 (none) to 3 (high) against each success measure the decision owner named.
+**Rule**: <how scores combine, for example a weighted sum>.
+
+| Option | <success measure 1> | <success measure 2> | Effort to first value | Main dependency |
+|---|---|---|---|---|
+
+- **Ranking**: <the order under the owner's weighting, with the arithmetic. When the owner has not
+  confirmed a weighting, give the order under at least two plausible weightings and escalate the
+  choice>
+- **What would change the order**: <the critical unknowns that would move an option up or down>
 
 ## Critical unknowns
 
