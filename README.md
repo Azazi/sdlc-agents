@@ -37,8 +37,10 @@ In Claude Code:
 If you use a fork or a copy hosted elsewhere, add that instead: `<owner>/<repository>` for another
 GitHub repository, or its git URL or a local path for any other host.
 
-See the [plugin README](plugins/sdlc/README.md) for every command and option, configuration,
-safety guarantees, reviewers, and tested models.
+To update later or stay on a release, see
+[Updating and pinning](plugins/sdlc/README.md#updating-and-pinning). See the
+[plugin README](plugins/sdlc/README.md) for every command and option, configuration, safety
+guarantees, reviewers, and tested models.
 
 ## Feedback
 
@@ -52,6 +54,9 @@ the plugin feedback form. Describe the plugin, not your project.
   models and costs money, so it runs locally rather than in CI.
 - CI runs `python3 scripts/lint.py .`, the script tests, and `claude plugin validate`.
 - Commits follow Conventional Commits, and pull requests stay under 400 changed lines.
+- Change `version` in `plugins/sdlc/.claude-plugin/plugin.json` only when releasing: installed
+  copies update only when it changes. Each release adds a `CHANGELOG.md` entry, a `v<version>`
+  tag, and a GitHub release.
 
 ## License
 

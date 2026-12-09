@@ -22,6 +22,28 @@ GitHub repository, or its git URL or a local path for any other host.
 
 Then run `/sdlc:setup` once per project to map your tools, or go straight to a phase command.
 
+### Updating and pinning
+
+Auto-update is off by default for this marketplace. To update, run this in a session:
+
+```
+/plugin marketplace update sdlc-agents
+/reload-plugins
+```
+
+or `claude plugin update sdlc@sdlc-agents` from a shell, then start a new session. To update at
+the start of every session instead, open `/plugin`, go to **Marketplaces**, select `sdlc-agents`,
+and turn auto-update on.
+
+Installed copies change only when the plugin's version changes, which happens at each release
+(see the [changelog](../../CHANGELOG.md)). A marketplace added without a ref installs from the
+default branch, which can include changes made since the last release. To stay on a release, add
+the marketplace at its tag:
+
+```
+/plugin marketplace add Azazi/sdlc-agents#v0.3.0
+```
+
 Requires Claude Code 2.1.275 or later.
 
 ## Commands
