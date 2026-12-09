@@ -19,7 +19,9 @@ A brief meets the bar only when every criterion holds.
    feasibility, usability).
 7. **Falsifiable plan**: every critical unknown has a method, a validating signal, and a kill signal.
 8. **Explicit recommendation**: pursue, investigate further, or stop, with the deciding reason and
-   a stated confidence.
+   a stated confidence. When the brief compares options, the ranking follows from scores against
+   the stated success measures under a stated rule, is checked under at least one other plausible
+   weighting, and the weighting is confirmed by the decision owner or escalated.
 9. **No premature solutioning**: no feature lists, architectures, or roadmaps; those belong to
    later phases.
 10. **Readable cold**: someone who was not in the conversation can act on the brief.
@@ -29,7 +31,7 @@ A brief meets the bar only when every criterion holds.
 | id | name | focus |
 |---|---|---|
 | `skeptical-investor` | Skeptical investor | Is the opportunity real, large enough, and timely? Is "why now" a genuine change or a rationalization? Would you fund the evidence plan? |
-| `principal-pm` | Principal product manager | Problem clarity, user specificity, jobs to be done, evidence quality, whether the unknowns are the right ones and correctly ranked. |
+| `principal-pm` | Principal product manager | Problem clarity, user specificity, jobs to be done, evidence quality, whether the unknowns are the right ones and correctly ranked, and whether a ranking of options follows from its scores. |
 | `customer-advocate` | Customer advocate | Would the named users actually care? Are workarounds and switching costs understood from the user's side? Is anyone excluded or harmed? |
 | `market-analyst` | Market analyst | Accuracy and completeness of the landscape, sizing method and arithmetic, differentiation defensibility, sourcing of every market claim. |
 | `principal-engineer` | Principal engineer | Hidden feasibility risk, build-buy-partner reasoning, dependencies on third parties, anything that makes the opportunity technically implausible. |
