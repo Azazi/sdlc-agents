@@ -123,7 +123,11 @@ threads, or when the environment cannot keep watching; say which.
 ## 8. Record
 
 Update the delivery log whenever a pull request changes state, following the
-[artifact contract](artifact-contract.md). Report the pull requests opened (with links),
+[artifact contract](artifact-contract.md), including pull requests that merged or closed since the
+last run. Each update is a new version: increment `version`, add a change history row, and
+rewrite the Summary, Next step, and Review summary from the current state of every pull request
+instead of patching phrases in them. Then read the whole log again and correct anything that
+contradicts the Pull requests table. Report the pull requests opened (with links),
 pull requests waiting and why, escalations, and when to run `/sdlc:ship` again.
 
 ## 9. Plugin feedback

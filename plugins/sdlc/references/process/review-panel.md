@@ -22,6 +22,11 @@ Run each persona as an independent subagent when the environment supports subage
 tool if available, otherwise parallel subagent calls); otherwise adopt each persona in turn and
 keep their outputs separate. Reviewers are read-only.
 
+Passes 2 and 3 continue each persona's reviewer from the previous pass when the environment allows
+it. When one cannot be continued, start a fresh reviewer for that persona with its own earlier
+findings and everyone else's, and say so in the review summary. Never skip a pass because a
+reviewer ended.
+
 Some personas have a dedicated reviewer agent in this plugin, with a deeper checklist and the same
 finding shape. When subagents are available, run those personas through their agent in every pass,
 passing the draft path, the persona's focus, the depth, and that pass's instructions and finding-id
