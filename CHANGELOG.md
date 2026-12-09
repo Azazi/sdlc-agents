@@ -5,6 +5,26 @@ All notable changes to the `sdlc` plugin are recorded here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0.0, a minor version may
 change commands, artifact formats, or the `.sdlc/config.yaml` schema.
 
+## [0.3.0] - 2026-12-09
+
+### Added
+
+- `/sdlc:discover` can compare several options in one brief: an Options compared section scores
+  each option and doing nothing against the owner's success measures, ranks them, and escalates
+  the weighting when the owner has not chosen one
+  ([#29](https://github.com/Azazi/sdlc-agents/issues/29)).
+- The README explains how to update the plugin and how to stay on a release.
+
+### Fixed
+
+- `/sdlc:ship` rewrites the delivery log's Summary, Next step, and Review summary on every
+  update, adds a version and change history row, and records pull requests that merged since
+  the last run, so the log no longer contradicts itself.
+- Review panels start a fresh reviewer when one from an earlier pass cannot be continued,
+  instead of skipping the pass.
+- Open questions, assumptions, and escalations keep their numbers when settled, so references
+  to them stay correct, and every artifact edit ends with a full re-read.
+
 ## [0.2.0] - 2026-12-08
 
 The first release. Version 0.1.0 was the development version and was never released.
@@ -34,4 +54,5 @@ The first release. Version 0.1.0 was the development version and was never relea
   and are never sent without approval; turn the offer off with `plugin_feedback.offer: false`.
 - An eval suite for `claude plugin eval` covering every skill.
 
+[0.3.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.2.0
