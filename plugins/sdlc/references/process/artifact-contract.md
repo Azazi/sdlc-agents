@@ -43,7 +43,8 @@ sdlc:
 ---
 ```
 
-`open_questions` and `assumptions` must equal the number of entries in the body sections below.
+`open_questions` and `assumptions` must equal the number of unresolved entries in the body
+sections below.
 
 ## Required body sections
 
@@ -62,6 +63,11 @@ After the template's own sections, every artifact ends with:
 - Revising an approved artifact: increment `version`, set `status: draft`, add a change history
   entry. Never silently edit an approved artifact.
 - Before overwriting any existing file, read it and confirm the overwrite is the intended revision.
+- Numbers of open questions, assumptions, and escalations are never reused or renumbered, because
+  other sections cite them. When one is settled, keep it in place and mark it
+  `Resolved (<date>): <answer>`.
+- After editing an artifact, read it again in full and correct any section that contradicts
+  another.
 
 ## Publishing
 
