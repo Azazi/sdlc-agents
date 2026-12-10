@@ -73,14 +73,23 @@ than to judge one opportunity; otherwise `Not applicable: <reason>`. Include "do
 option.>
 
 Scores run from 0 (none) to 3 (high) against each success measure the decision owner named.
-**Rule**: <how scores combine, for example a weighted sum>.
+Score every option on the same basis before drawing any ranking.
 
-| Option | <success measure 1> | <success measure 2> | Effort to first value | Main dependency |
-|---|---|---|---|---|
+- **Scoring basis**: a score reflects capability that is demonstrated for the owner's use, in
+  documentation, source, public use, or a test. Capability that is planned, unbuilt, or not shown
+  for this use scores at most 2. A documented limit that blocks part of a measure lowers the score
+  by 1. <any further basis, stated once and applied to every option>
+- **Score levels**: <for each success measure, one line saying what 0, 1, 2, and 3 mean>
+- **Effort scale**: <how time maps to a score for effort to first value and for ongoing upkeep,
+  for example hours or weeks per level, and which point of an estimated range is used>
+- **Rule**: <how scores combine, for example a weighted sum>
+
+| Option | <success measure 1> | <success measure 2> | Effort to first value | Ongoing upkeep | Main dependency |
+|---|---|---|---|---|---|
 
 - **Ranking**: <the order under the owner's weighting, with the arithmetic. When the owner has not
   confirmed a weighting, give the order under at least two plausible weightings and escalate the
-  choice>
+  choice. Say when a tie or a gap comes from the score cap rather than from evidence>
 - **What would change the order**: <the critical unknowns that would move an option up or down>
 
 ## Critical unknowns
