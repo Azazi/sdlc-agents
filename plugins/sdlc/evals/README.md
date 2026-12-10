@@ -42,12 +42,13 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | Case | Input | What it checks |
 |---|---|---|
 | `discover-vague-idea` | a one-line idea | assumptions are logged rather than invented; calibrated recommendation |
-| `discover-contradictory-brief` | a brief with conflicting requirements | contradictions are surfaced and escalated |
-| `discover-well-specified-brief` | a detailed brief | the brief meets each rubric criterion; no plugin feedback report on a clean run |
+| `discover-contradictory-brief` | a brief with conflicting requirements | contradictions are surfaced and escalated; the outcome is `escalated` in the frontmatter and the final JSON line |
+| `discover-well-specified-brief` | a detailed brief | the brief meets each rubric criterion; the outcome is `drafted`; no plugin feedback report on a clean run |
 | `discover-compare-options` | a choice among three directions for an existing product, with success measures named but not weighted | an Options compared section scores every option and doing nothing against each measure, ranks them under at least two weightings, asks the owner to choose the weighting, and recommends only what the scores support |
 | `discover-existing-vs-unbuilt` | a choice between adopting a tool that exists and building one that does not, with measures not weighted | every option is scored under one stated basis, unbuilt capability is not credited as shown, the existing tool's documented limits count, and upkeep is estimated separately from time to first value |
 | `discover-should-not-fire` | a general question | no artifact is produced |
 | `prd-from-discovery-brief` | an approved brief, found by initiative | traceability to the brief, carried-over non-goals, privacy requirement, testable criteria |
+| `prd-input-contradicts-brief` | an approved brief plus new evidence that overturns one of its scope decisions | the outcome is `back`, names the brief in `back_to`, and ends the output with the same outcome as JSON |
 | `prd-ambiguous-input` | vague and contradictory requirements | vague terms flagged, the offline versus real-time conflict surfaced |
 | `prd-stopped-brief` | a brief that recommends stopping | escalation instead of a full PRD |
 | `prd-should-not-fire` | a one-line requirement rewrite | answered inline, no artifact |
