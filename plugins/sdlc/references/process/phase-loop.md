@@ -67,8 +67,8 @@ finding at `MEDIUM` severity or above, or record why a finding is accepted as is
 Follow [artifact-contract.md](artifact-contract.md) to save the artifact and, if the user wants,
 publish it. Write the frontmatter `outcome` as the contract describes. Report the artifact path,
 its status, the outcome, open question and assumption counts, and the command for the natural
-next phase; when the outcome is `back`, give the command that revises the artifact named in
-`back_to` instead.
+next phase; when the outcome is `back`, give instead the command of the phase that owns the artifact named
+in `back_to` (for example `/sdlc:discover` for a discovery brief), with `--initiative`.
 
 A run that stops early on a blocking escalation still does this step, with `result: escalated`.
 
