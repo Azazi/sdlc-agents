@@ -5,6 +5,23 @@ All notable changes to the `sdlc` plugin are recorded here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0.0, a minor version may
 change commands, artifact formats, or the `.sdlc/config.yaml` schema.
 
+## [0.5.0] - 2026-12-10
+
+### Added
+
+- Every phase run records its outcome in the artifact's frontmatter: `approved`, `drafted`,
+  `escalated`, or `back` (an earlier artifact must be revised first, named in `back_to`), with a
+  one-line reason and the number of blocking escalations. Autonomous runs also end their output
+  with the outcome as one line of JSON, so a workflow tool can route on it
+  ([#37](https://github.com/Azazi/sdlc-agents/issues/37)).
+- The README explains headless use: starting phases with their command, routing on the
+  outcome, and recording approvals between phases.
+
+### Changed
+
+- An approval given outside a run records `approved_by` as a person's name or as
+  `automated: <approver>`; the next phase treats an automated approval as unconfirmed.
+
 ## [0.4.0] - 2026-12-10
 
 ### Changed
@@ -69,6 +86,7 @@ The first release. Version 0.1.0 was the development version and was never relea
   and are never sent without approval; turn the offer off with `plugin_feedback.offer: false`.
 - An eval suite for `claude plugin eval` covering every skill.
 
+[0.5.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.2.0
