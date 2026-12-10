@@ -82,10 +82,12 @@ If so, and `plugin_feedback.offer` is not `false` in `.sdlc/config.yaml`, follow
 
 ## Final line in autonomous mode
 
-In autonomous mode, after step 9, end the output with the outcome as one line of JSON and
-nothing after it, for tools that read the output rather than the file:
+In autonomous mode, after step 9, end the output with the outcome as one line of JSON, for tools
+that read the output rather than the file. Print it as plain text, not inside a code block, with
+nothing after it, so the JSON itself is the last line. For example (the block below only shows
+the line; do not print its fences):
 
-```json
+```text
 {"sdlc_outcome": {"artifact": "docs/sdlc/shared-expenses/02-prd.md", "result": "drafted", "back_to": null, "reason": "Ready for approval; 2 open questions need the product owner.", "blocking_escalations": 0}}
 ```
 
