@@ -21,7 +21,7 @@ Report the resolved mode, depth, and inputs in one line before continuing.
 | Local file | Read it in full. If it carries `sdlc:` frontmatter, it is a prior artifact; see below. |
 | URL | Fetch it with an available web capability. If it needs authentication, use a discovered capability that can read it; otherwise ask the user to paste the content. |
 | Issue or ticket reference | Read it through the `issue_tracker` capability, including comments and linked items. |
-| Prior artifact | Read it and its own `inputs`. If its `status` is not `approved`, say so; proceed only if the user agrees, and record that as an assumption. |
+| Prior artifact | Read it and its own `inputs`. If its `status` is not `approved`, or its `approved_by` starts with `automated:`, say so; proceed only if the user agrees, and record that as an assumption. |
 
 Never invent the content of an input that failed to load. Report the failure and ask for the
 content, or (autonomous) continue without it and log the gap.

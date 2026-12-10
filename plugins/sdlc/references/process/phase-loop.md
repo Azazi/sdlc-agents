@@ -65,8 +65,12 @@ finding at `MEDIUM` severity or above, or record why a finding is accepted as is
 ## 8. Persist and hand off
 
 Follow [artifact-contract.md](artifact-contract.md) to save the artifact and, if the user wants,
-publish it. Report the artifact path, its status, open question and assumption counts, and the
-command for the natural next phase.
+publish it. Write the frontmatter `outcome` as the contract describes. Report the artifact path,
+its status, the outcome, open question and assumption counts, and the command for the natural
+next phase; when the outcome is `back`, give the command that revises the artifact named in
+`back_to` instead.
+
+A run that stops early on a blocking escalation still does this step, with `result: escalated`.
 
 ## 9. Plugin feedback
 
@@ -75,3 +79,14 @@ section or column that did not fit, a rubric criterion that could not be applied
 that was ambiguous or wrong, or the user saying the plugin got something wrong? If not, end here.
 If so, and `plugin_feedback.offer` is not `false` in `.sdlc/config.yaml`, follow
 [plugin-feedback.md](plugin-feedback.md).
+
+## Final line in autonomous mode
+
+In autonomous mode, after step 9, end the output with the outcome as one line of JSON and
+nothing after it, for tools that read the output rather than the file:
+
+```json
+{"sdlc_outcome": {"artifact": "docs/sdlc/shared-expenses/02-prd.md", "result": "drafted", "back_to": null, "reason": "Ready for approval; 2 open questions need the product owner.", "blocking_escalations": 0}}
+```
+
+The values match the artifact's frontmatter `outcome`.
