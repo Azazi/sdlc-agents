@@ -24,16 +24,17 @@ Then run `/sdlc:setup` once per project to map your tools, or go straight to a p
 
 ### Updating and pinning
 
-Auto-update is off by default for this marketplace. To update, run this in a session:
+Auto-update is off by default for this marketplace. To update, run this from a shell, then start a
+new session:
 
 ```
-/plugin marketplace update sdlc-agents
-/reload-plugins
+claude plugin update sdlc@sdlc-agents
 ```
 
-or `claude plugin update sdlc@sdlc-agents` from a shell, then start a new session. To update at
-the start of every session instead, open `/plugin`, go to **Marketplaces**, select `sdlc-agents`,
-and turn auto-update on.
+For an install at project scope, run it in that project with `--scope project`. Refreshing the
+marketplace alone (`/plugin marketplace update sdlc-agents`) fetches the new release but leaves the
+installed copy on its old version. To update at the start of every session instead, open
+`/plugin`, go to **Marketplaces**, select `sdlc-agents`, and turn auto-update on.
 
 Installed copies change only when the plugin's version changes, which happens at each release
 (see the [changelog](../../CHANGELOG.md)). A marketplace added without a ref installs from the
