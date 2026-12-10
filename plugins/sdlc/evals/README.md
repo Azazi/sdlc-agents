@@ -45,6 +45,7 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `discover-contradictory-brief` | a brief with conflicting requirements | contradictions are surfaced and escalated |
 | `discover-well-specified-brief` | a detailed brief | the brief meets each rubric criterion; no plugin feedback report on a clean run |
 | `discover-compare-options` | a choice among three directions for an existing product, with success measures named but not weighted | an Options compared section scores every option and doing nothing against each measure, ranks them under at least two weightings, asks the owner to choose the weighting, and recommends only what the scores support |
+| `discover-existing-vs-unbuilt` | a choice between adopting a tool that exists and building one that does not, with measures not weighted | every option is scored under one stated basis, unbuilt capability is not credited as shown, the existing tool's documented limits count, and upkeep is estimated separately from time to first value |
 | `discover-should-not-fire` | a general question | no artifact is produced |
 | `prd-from-discovery-brief` | an approved brief, found by initiative | traceability to the brief, carried-over non-goals, privacy requirement, testable criteria |
 | `prd-ambiguous-input` | vague and contradictory requirements | vague terms flagged, the offline versus real-time conflict surfaced |
