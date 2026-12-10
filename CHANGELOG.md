@@ -5,6 +5,21 @@ All notable changes to the `sdlc` plugin are recorded here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0.0, a minor version may
 change commands, artifact formats, or the `.sdlc/config.yaml` schema.
 
+## [0.4.0] - 2026-12-10
+
+### Changed
+
+- `/sdlc:discover` scores compared options on one stated basis: capability counts only when it
+  is shown for the owner's use, unbuilt capability scores at most 2, documented limits lower a
+  score, each score level is defined per success measure, and effort is split into time to
+  first value and ongoing upkeep. The discovery rubric checks the basis
+  ([#33](https://github.com/Azazi/sdlc-agents/issues/33)).
+
+### Fixed
+
+- The README's update instructions: refreshing the marketplace does not update an installed
+  copy; run `claude plugin update sdlc@sdlc-agents`.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added
@@ -54,5 +69,6 @@ The first release. Version 0.1.0 was the development version and was never relea
   and are never sent without approval; turn the offer off with `plugin_feedback.offer: false`.
 - An eval suite for `claude plugin eval` covering every skill.
 
+[0.4.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.2.0

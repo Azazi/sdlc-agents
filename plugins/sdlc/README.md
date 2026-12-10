@@ -42,7 +42,7 @@ default branch, which can include changes made since the last release. To stay o
 the marketplace at its tag:
 
 ```
-/plugin marketplace add Azazi/sdlc-agents#v0.3.0
+/plugin marketplace add Azazi/sdlc-agents#v0.4.0
 ```
 
 Requires Claude Code 2.1.275 or later.
