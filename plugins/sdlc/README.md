@@ -66,6 +66,24 @@ Every phase command accepts `--autonomous` (no questions; assumptions are logged
 stays a draft), `--depth quick|standard|deep` (how much research and review), and
 `--initiative <slug>` (the folder all of one initiative's artifacts share).
 
+### Headless use
+
+To run phases from a script or a workflow tool:
+
+- **Start a phase with its command.** Phase skills run only when invoked as a command, so they
+  never start on their own. Begin the prompt with the literal command, for example
+  `claude -p "/sdlc:prd --autonomous --initiative shared-expenses"`. Asking an agent to "use the
+  skill" does not start it.
+- **Route on the outcome.** Each run writes an `outcome` block to the artifact's frontmatter, and
+  an autonomous run ends its output with the same outcome as one line of JSON:
+  `{"sdlc_outcome": {"artifact": "...", "result": "drafted", "back_to": null, "reason": "...", "blocking_escalations": 0}}`.
+  `result` is `drafted` (ready for approval), `escalated` (stopped on a blocking escalation), or
+  `back` (the earlier artifact named in `back_to` must be revised first).
+- **Record approvals in the artifact.** Autonomous runs never approve. To approve between phases,
+  set `status: approved`, `approved_at`, and `approved_by` to the person's name, or to
+  `automated: <approver name>` when no person approved it. The next phase treats an automated
+  approval as unconfirmed and records that as an assumption.
+
 ## Reviewers
 
 Read-only subagents that Claude calls when you ask for a review, and that the phase commands use
