@@ -40,11 +40,29 @@ sdlc:
   assumptions: 3
   approved_by: null
   approved_at: null        # YYYY-MM-DD
+  outcome:
+    result: drafted        # approved | drafted | escalated | back
+    back_to: null          # path of the earlier artifact that must change, when result is back
+    reason: Ready for approval; 2 open questions need the product owner.
+    blocking_escalations: 0
 ---
 ```
 
 `open_questions` and `assumptions` must equal the number of unresolved entries in the body
 sections below.
+
+`outcome` records how the latest run ended, so a person or an orchestrator can decide the next
+step without reading the body. Write it at hand-off in every mode, replacing the previous run's:
+
+- `approved`: the artifact was approved in this run (interactive mode only).
+- `drafted`: the draft is complete and waits for approval; any escalations are not blocking.
+- `escalated`: the run stopped on a blocking escalation; the artifact is a partial draft.
+- `back`: an input artifact from an earlier phase is wrong or contradicts the evidence in a way
+  that changes this artifact's outcome, and must be revised first. `back_to` gives its path, and
+  an escalation in the body says what must change.
+
+`reason` is one line naming what decides the next step. `blocking_escalations` counts the
+unresolved escalations that block progress.
 
 ## Required body sections
 
@@ -60,6 +78,9 @@ After the template's own sections, every artifact ends with:
 
 - `draft` -> `in-review` when shown for approval; -> `approved` only on explicit approval, recording
   who and when; -> `superseded` when a newer version or a replacing artifact is approved.
+- An approval given outside a run, for example by a workflow tool, sets `status: approved`,
+  `approved_at`, and `approved_by`: the person's name, or `automated: <approver name>` when no
+  person approved it. A phase reading an input approved by `automated:` treats it as unconfirmed.
 - Revising an approved artifact: increment `version`, set `status: draft`, add a change history
   entry. Never silently edit an approved artifact.
 - Before overwriting any existing file, read it and confirm the overwrite is the intended revision.
