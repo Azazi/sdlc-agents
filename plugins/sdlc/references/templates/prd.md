@@ -58,6 +58,10 @@ Group by capability area. Each requirement is an observable behavior, starts wit
 "must" for mandatory behavior, and has acceptance criteria a tester could run without asking a
 question.
 
+When items move through a lifecycle (for example an order, a request, or a job), first list the
+states and the allowed transitions between them, and say which record users and other systems
+treat as the truth for an item's state. State this as a requirement, not as a storage design.
+
 ### <Capability area>
 
 #### FR1: <short name>
@@ -83,11 +87,20 @@ question.
 
 Every requirement has a measurable threshold and a verification method. Cover each category or
 mark it `Not applicable: <reason>`: performance, scalability, availability and recovery, security,
-privacy and data protection, compliance, accessibility, usability, localization, supportability.
+privacy and data protection, compliance, accessibility, usability, localization, supportability,
+testability (how scenarios that depend on time, faults, or nondeterministic behavior such as model
+output are made repeatable).
 
 | # | Category | Requirement with threshold | Verification method | Traces to |
 |---|---|---|---|---|
 | NFR1 | <category> | <for example "p95 page load under 2 s on a mid-range phone over 4G"> | <load test, audit, ...> | G1 |
+
+### Data inventory
+
+<When the product stores or processes data; otherwise `Not applicable: <reason>`.>
+
+| Data | Classification (for example public, internal, personal, sensitive) | Retention and deletion | Where it may be stored or processed |
+|---|---|---|---|
 
 ## Constraints
 
@@ -110,7 +123,8 @@ they belong in the assumption log.
 | Phase | Scope (requirement ids) | Audience and rollout | Exit criteria |
 |---|---|---|---|
 
-The first phase is the smallest release that can produce a signal on G1.
+The first phase is the smallest release that can produce a signal on G1. When a phase ends in a go
+or no-go decision, its exit criteria state the decision rule, fixed before the phase starts.
 
 ## Dependencies
 
