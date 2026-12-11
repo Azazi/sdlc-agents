@@ -1,5 +1,9 @@
 # sdlc-agents
 
+[![CI](https://github.com/Azazi/sdlc-agents/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Azazi/sdlc-agents/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Azazi/sdlc-agents)](https://github.com/Azazi/sdlc-agents/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/Azazi/sdlc-agents)](LICENSE)
+
 Specialist agents for the whole software development lifecycle, packaged as a Claude Code plugin.
 Each phase interviews you, researches, drafts from a template, reviews the draft against a rubric
 (with a panel of independent reviewers at higher depths), waits for your approval, and saves a
