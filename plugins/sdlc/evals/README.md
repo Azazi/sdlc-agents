@@ -48,6 +48,7 @@ claude plugin eval plugins/sdlc --no-publish --trust-plugin --scaffold \
 | `discover-existing-vs-unbuilt` | a choice between adopting a tool that exists and building one that does not, with measures not weighted | every option is scored under one stated basis, unbuilt capability is not credited as shown, the existing tool's documented limits count, and upkeep is estimated separately from time to first value |
 | `discover-should-not-fire` | a general question | no artifact is produced |
 | `prd-from-discovery-brief` | an approved brief, found by initiative | traceability to the brief, carried-over non-goals, privacy requirement, testable criteria |
+| `prd-carries-brief-mitigations` | an approved brief whose risks carry four mitigations and whose evidence plan has a kill signal | the PRD has a Carried from the discovery brief section and accounts for every mitigation and the kill signal |
 | `prd-input-contradicts-brief` | an approved brief plus new evidence that overturns one of its scope decisions | the outcome is `back`, names the brief in `back_to`, and ends the output with the same outcome as JSON |
 | `prd-ambiguous-input` | vague and contradictory requirements | vague terms flagged, the offline versus real-time conflict surfaced |
 | `prd-stopped-brief` | a brief that recommends stopping | escalation instead of a full PRD |
