@@ -5,6 +5,18 @@ All notable changes to the `sdlc` plugin are recorded here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0.0, a minor version may
 change commands, artifact formats, or the `.sdlc/config.yaml` schema.
 
+## [0.6.0] - 2026-12-11
+
+### Added
+
+- PRDs have a Carried from the discovery brief section: every risk mitigation, kill signal, and
+  condition in the brief is kept (with the requirement, metric, or phase that carries it),
+  changed or dropped with a reason, or escalated. The PRD rubric checks it
+  ([#40](https://github.com/Azazi/sdlc-agents/issues/40)).
+- PRDs include a data inventory (classification, retention, where data may be held), a
+  testability category among the non-functional requirements, the states and transitions of any
+  item with a lifecycle, and a decision rule fixed in advance for go or no-go phases.
+
 ## [0.5.0] - 2026-12-10
 
 ### Added
@@ -86,6 +98,7 @@ The first release. Version 0.1.0 was the development version and was never relea
   and are never sent without approval; turn the offer off with `plugin_feedback.offer: false`.
 - An eval suite for `claude plugin eval` covering every skill.
 
+[0.6.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.6.0
 [0.5.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.3.0

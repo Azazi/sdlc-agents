@@ -1,6 +1,6 @@
 {
   "name": "sdlc",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Lifecycle specialists that interview, research, draft, self-review, and hand off durable artifacts (discovery brief, PRD, architecture and ADRs, spec, delivery log, launch plan, retrospective, incident report) using whatever tools your environment provides.",
   "author": {
     "name": "Alaa Azazi"
