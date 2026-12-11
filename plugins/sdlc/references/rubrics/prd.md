@@ -27,7 +27,9 @@ A PRD meets the bar only when every criterion holds.
    financial data is involved.
 9. **Honest about the input**: ambiguous, contradictory, or untestable input statements appear in
    Requirements quality flags; outcome-changing contradictions are escalated, not resolved
-   silently; nothing contradicts the discovery brief without saying so.
+   silently; nothing contradicts the discovery brief without saying so; every risk mitigation,
+   kill signal, and condition in the discovery brief is carried forward, changed with a reason,
+   or escalated, in the Carried from the discovery brief section.
 10. **Incremental delivery**: launch phases reference requirement ids, have exit criteria, and the
     first phase is the smallest release that can move a goal metric.
 11. **Readable cold**: an engineer or designer who was not in the conversation can start the

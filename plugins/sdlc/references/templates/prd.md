@@ -126,6 +126,18 @@ Types: team, system, data, vendor, legal or policy.
 
 Every functional requirement appears under at least one goal; every goal has at least one metric.
 
+## Carried from the discovery brief
+
+<When a discovery brief is an input; otherwise `Not applicable: <reason>`.> Every risk mitigation,
+kill signal or stop rule, and condition or constraint in the brief, and what this PRD does with
+it. Non-goals are carried in Goals and non-goals and need not be repeated here.
+
+| Brief item | Kind (mitigation, kill signal, condition) | Disposition (kept, changed, dropped) | Where in this PRD or why |
+|---|---|---|---|
+
+A kept item names the requirement, metric, or phase that carries it. A changed or dropped item
+gives the reason; a drop that changes the outcome the brief approved is also an escalation.
+
 ## Requirements quality flags
 
 Requirements from the inputs that were ambiguous, contradictory, or untestable, and what was done.
