@@ -13,7 +13,8 @@ A PRD meets the bar only when every criterion holds.
    in either direction.
 3. **Testable**: every functional requirement has Given/When/Then acceptance criteria covering the
    happy path and at least one edge or failure case; every non-functional requirement has a
-   measurable threshold and a verification method.
+   measurable threshold and a verification method; items with a lifecycle have their states and
+   transitions listed.
 4. **Unambiguous**: each requirement has one reading. No unquantified qualifiers ("fast",
    "simple", "secure", "scalable", "user-friendly", "real-time", "seamless") and no "etc.".
 5. **What, not how**: no architecture, technology, or data-model choices unless they are stated
@@ -24,10 +25,13 @@ A PRD meets the bar only when every criterion holds.
    timeframe, a data source, and an owner; guardrail metrics are named.
 8. **Complete non-functional coverage**: every category in the template is addressed or marked
    not applicable with a reason; privacy and security are never silently skipped when personal or
-   financial data is involved.
+   financial data is involved, and the data inventory classifies every kind of data the product
+   holds.
 9. **Honest about the input**: ambiguous, contradictory, or untestable input statements appear in
    Requirements quality flags; outcome-changing contradictions are escalated, not resolved
-   silently; nothing contradicts the discovery brief without saying so.
+   silently; nothing contradicts the discovery brief without saying so; every risk mitigation,
+   kill signal, and condition in the discovery brief is carried forward, changed with a reason,
+   or escalated, in the Carried from the discovery brief section.
 10. **Incremental delivery**: launch phases reference requirement ids, have exit criteria, and the
     first phase is the smallest release that can move a goal metric.
 11. **Readable cold**: an engineer or designer who was not in the conversation can start the
