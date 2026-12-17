@@ -12,7 +12,7 @@
     {"id": "business_operations", "name": "Business operations"},
     {"id": "research_and_knowledge", "name": "Research and knowledge"}
   ],
-  "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "launch", "retrospective", "incident"],
+  "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "launch", "retrospective", "incident", "review"],
   "capabilities": [
     {
       "id": "issue_tracker",
@@ -38,7 +38,7 @@
       "purpose": "Read existing documents; publish approved artifacts for people to read and comment on.",
       "signals": ["page", "document", "doc", "wiki", "space", "knowledge base", "notebook"],
       "examples": ["Notion", "Google Docs", "SharePoint", "GitBook"],
-      "phases": ["discovery", "prd", "architecture", "spec", "launch", "retrospective", "incident"],
+      "phases": ["discovery", "prd", "architecture", "spec", "launch", "retrospective", "incident", "review"],
       "sensitive": false
     },
     {
@@ -164,7 +164,7 @@
       "purpose": "Branches, pull requests, review comments, and repository metadata.",
       "signals": ["repository", "pull request", "merge request", "branch", "commit", "review", "code owner"],
       "examples": ["GitHub", "GitLab", "Bitbucket", "Azure Repos"],
-      "phases": ["spec", "ship", "security", "architecture", "retrospective"],
+      "phases": ["spec", "ship", "security", "architecture", "retrospective", "review"],
       "sensitive": false
     },
     {
@@ -443,7 +443,7 @@
       "purpose": "Search and read public sources.",
       "signals": ["search", "fetch", "crawl", "scrape", "browse", "web"],
       "examples": ["web search", "Exa", "Tavily", "Firecrawl"],
-      "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "launch", "retrospective", "incident"],
+      "phases": ["discovery", "prd", "architecture", "spec", "ship", "operate", "security", "launch", "retrospective", "incident", "review"],
       "sensitive": false
     },
     {

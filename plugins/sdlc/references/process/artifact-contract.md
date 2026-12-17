@@ -13,10 +13,14 @@ Read `.sdlc/config.yaml` in the project root if present (see
 | Phase artifacts | `docs/sdlc/<initiative>/<NN>-<artifact>.md` |
 | Architecture decision records | `docs/adr/<NNNN>-<kebab-title>.md` |
 | Incidents | `docs/sdlc/incidents/<YYYY-MM-DD>-<kebab-title>.md` |
+| Review reports | `docs/sdlc/reviews/<YYYY-MM-DD>-<kebab-target>.md` |
 
 Phase numbers: `01` discovery, `02` prd, `03` architecture, `04` spec, `05` delivery, `06` launch,
 `07` retrospective. ADR numbers continue the highest number already in the ADR directory; never
 reuse a number.
+
+Review reports from `/sdlc:review` follow their own template, not the frontmatter and closing
+sections below; a second review of the same target on the same day adds `-2`, `-3`.
 
 Incidents are not numbered phases: the date is the incident's start date, and the `initiative`
 field names the affected initiative, or is `null` when there is none.
