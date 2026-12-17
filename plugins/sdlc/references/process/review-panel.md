@@ -1,14 +1,17 @@
 # Review panel
 
-A multi-perspective, multi-pass review of a draft artifact, with adversarial challenge and
-independent verification of serious findings.
+A multi-perspective, multi-pass review of a target, with adversarial challenge and independent
+verification of serious findings. The target is a phase's draft artifact at step 6 of the
+[phase loop](phase-loop.md), a code change at step 4 of the [delivery loop](delivery-loop.md), or
+whatever `/sdlc:review` was pointed at.
 
 ## Inputs
 
-- the draft artifact path;
-- the phase's `RUBRIC` file, which defines the **quality criteria** and the **panel**: a list of
-  reviewer personas, each with an `id`, a `name`, and a `focus`;
-- the depth from intake.
+- the target: one or more paths reviewers can read, such as a draft artifact, a diff file, a
+  snapshot of fetched content, or files and directories, plus any context paths;
+- a `RUBRIC` file, which defines the **quality criteria** and the **panel**: a list of reviewer
+  personas, each with an `id`, a `name`, and a `focus`;
+- the depth.
 
 ## Passes by depth
 
@@ -29,7 +32,7 @@ reviewer ended.
 
 Some personas have a dedicated reviewer agent in this plugin, with a deeper checklist and the same
 finding shape. When subagents are available, run those personas through their agent in every pass,
-passing the draft path, the persona's focus, the depth, and that pass's instructions and finding-id
+passing the target paths, the persona's focus, the depth, and that pass's instructions and finding-id
 scheme:
 
 | Rubric | Persona ids | Agent |
@@ -40,7 +43,7 @@ scheme:
 
 ### Pass 1: independent
 
-Each persona reviews the full draft from its focus alone, without seeing other reviews, and
+Each persona reviews the full target from its focus alone, without seeing other reviews, and
 returns findings in this shape:
 
 ```yaml
@@ -65,7 +68,7 @@ Each persona sees all pass 1 findings and:
 2. uses the other reviewers' findings as a lens for what it missed in its own focus;
 3. adds new findings (`-p2-` ids);
 4. names systemic patterns: several findings that are symptoms of one underlying problem;
-5. zooms out: downstream, long-term, and cross-phase consequences of the artifact.
+5. zooms out: downstream, long-term, and cross-phase consequences of the target.
 
 ### Pass 3: adversarial (deep only)
 
@@ -82,11 +85,13 @@ Each persona sees all findings so far and:
 Every `CRITICAL` and `HIGH` finding goes to a fresh verifier that did not produce it. The verifier
 reads the cited location and returns `CONFIRMED`, `SEVERITY_ADJUSTED` (with the new severity),
 `PARTIALLY_VALID`, or `FALSE_POSITIVE`. It defaults to `CONFIRMED` when uncertain and may mark
-`FALSE_POSITIVE` only with explicit evidence from the artifact.
+`FALSE_POSITIVE` only with explicit evidence from the target.
 
 ## Synthesis
 
-Produce the **Review summary** required by [artifact-contract.md](artifact-contract.md):
+For a phase draft or a code change, produce the **Review summary** required by
+[artifact-contract.md](artifact-contract.md); for `/sdlc:review`, produce the review report its
+template defines. Either way, record:
 
 - depth used, and for each persona how it actually ran: as a dedicated reviewer agent (name it),
   as a generic subagent, or as a self-review in the drafting context;
@@ -98,5 +103,6 @@ Report only what happened. If the depth called for subagents but none ran (the e
 subagent support, or a pass was skipped), say plainly that the review was a self-review at reduced
 depth, and never describe findings, passes, or verification that did not take place.
 
-Then revise the draft (see [phase-loop.md](phase-loop.md), step 6). A confirmed `CRITICAL`
-finding that revision cannot resolve is an escalation trigger; see [escalation.md](escalation.md).
+For a phase draft or a code change, then revise it (see [phase-loop.md](phase-loop.md), step 6).
+A confirmed `CRITICAL` finding that revision cannot resolve is an escalation trigger; see
+[escalation.md](escalation.md). `/sdlc:review` never changes its target: it reports.
