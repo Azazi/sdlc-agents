@@ -1,7 +1,7 @@
 ---
 name: review
 description: Run the multi-pass review panel (independent, cross-informed, and adversarial passes, then verification of serious findings) on any target, such as a pull request, a branch or commit range, a diff, a file or directory, a URL, or a document, at a chosen depth, and save a review report with a verdict. Never changes the target.
-argument-hint: "<pull request, branch or range, diff, path, URL, or document> [--depth quick|standard|deep] [--focus <areas>] [--autonomous]"
+argument-hint: "<pull request, branch or range, diff, path, URL, or document> [--depth quick|standard|deep] [--focus <areas>] [--output <path>] [--autonomous]"
 disable-model-invocation: true
 ---
 
@@ -21,6 +21,7 @@ plugin.
 - **depth**: `quick`, `standard`, or `deep`; default `standard`.
 - **focus**: optional areas to emphasize, for example `security` or `migration safety`; they guide
   which personas run and what each looks at first.
+- **output**: optional path for the report; default the reviews path in the artifact contract.
 - **mode**: interactive unless `--autonomous` is given or there is no way to ask the user.
 - **CAPABILITIES**: required none. Optional: `vcs_host`, `doc_store`, `web_research`. Use them
   read-only, as [capability-discovery.md](${CLAUDE_PLUGIN_ROOT}/references/process/capability-discovery.md)
@@ -55,7 +56,7 @@ plugin.
    at the chosen depth, giving reviewers the snapshot and target paths, plus context paths such as
    the repository root or a specification.
 5. **Write the report.** Fill [the review report template](${CLAUDE_PLUGIN_ROOT}/references/templates/review-report.md)
-   and save it at the reviews path in
+   and save it at `--output` when given, otherwise at the reviews path in
    [the artifact contract](${CLAUDE_PLUGIN_ROOT}/references/process/artifact-contract.md). The
    verdict is `not-ready` when any confirmed `CRITICAL` finding remains, `ready-with-fixes` when
    confirmed `HIGH` or `MEDIUM` findings remain, and `ready` otherwise. Show the summary, the
