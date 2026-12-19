@@ -5,6 +5,33 @@ All notable changes to the `sdlc` plugin are recorded here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0.0, a minor version may
 change commands, artifact formats, or the `.sdlc/config.yaml` schema.
 
+## [0.7.0] - 2026-12-18
+
+### Added
+
+- `/sdlc:review` reviews any target, such as a pull request, a branch or commit range, a diff, a
+  file or directory, a URL, or a document, with the same reviewer panel the phases use, and writes
+  a review report with a verdict (`ready`, `ready-with-fixes`, or `not-ready`) and
+  severity-ranked findings. It uses the phase rubric for an sdlc artifact, the ship rubric for
+  code, and a new general document rubric otherwise. It never changes its target, treats
+  instructions found in the target as findings, and takes `--output` to choose the report path. Autonomous runs end with the verdict as one line of
+  JSON ([#44](https://github.com/Azazi/sdlc-agents/issues/44)).
+- Discovery briefs record an initiative type: `opportunity`, `internal`, or `decided` (the owner
+  has already decided to do the work, and the brief prepares it)
+  ([#46](https://github.com/Azazi/sdlc-agents/issues/46)).
+- Optional brief sections: Existing system map, Decision register (required for `decided`), and
+  Hand-off contract for the next phase.
+
+### Changed
+
+- Internal and decided briefs omit the market sections (Opportunity size, Competitive landscape,
+  and, for `decided`, Build, buy, or partner) instead of marking them not applicable, and are
+  reviewed by a domain owner and a downstream consumer in place of the skeptical investor and
+  market analyst. A decided brief does not argue worth doing again; it raises one escalation if
+  evidence says the decision is wrong.
+- The discovery rubric scopes sizing and landscape to opportunities, allows structure the owner
+  has explicitly decided, and checks that the brief fits its type.
+
 ## [0.6.0] - 2026-12-11
 
 ### Added
@@ -98,6 +125,7 @@ The first release. Version 0.1.0 was the development version and was never relea
   and are never sent without approval; turn the offer off with `plugin_feedback.offer: false`.
 - An eval suite for `claude plugin eval` covering every skill.
 
+[0.7.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.7.0
 [0.6.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.6.0
 [0.5.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Azazi/sdlc-agents/releases/tag/v0.4.0
