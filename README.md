@@ -12,6 +12,7 @@ durable artifact that the next phase reads.
 ```
 discover -> prd -> architecture -> spec -> ship -> launch -> retrospective
                                                 incident (any time)
+                                                review (any target, any time)
 ```
 
 | Phase | Command | Produces |
@@ -24,6 +25,7 @@ discover -> prd -> architecture -> spec -> ship -> launch -> retrospective
 | Launch | `/sdlc:launch` | a launch plan with a readiness scorecard and rollback |
 | Retrospective | `/sdlc:retrospective` | a blameless review of results with an iteration plan |
 | Incident | `/sdlc:incident` | a live incident document that becomes the postmortem |
+| Review | `/sdlc:review` | a verified, multi-pass review report for any pull request, branch, diff, file, URL, or document |
 
 It assumes no particular vendor: `/sdlc:setup` discovers the issue tracker, document store, chat,
 CI, cloud, and observability tools your environment already has, and every command falls back to
