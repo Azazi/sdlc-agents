@@ -11,10 +11,11 @@ A brief meets the bar only when every criterion holds.
 2. **Specific users**: segments are concrete enough to recruit five of them for interviews.
 3. **Evidence is separated from belief**: every factual claim has a source; everything else is in
    the assumption log with how to verify it.
-4. **Honest sizing**: the estimate is a range, shows its method, and names its most sensitive
-   inputs. No invented market figures.
-5. **Real alternatives**: the landscape includes "do nothing" and manual workarounds, not only
-   named competitors.
+4. **Honest sizing**: for an `opportunity`, the estimate is a range, shows its method, and names
+   its most sensitive inputs. For any type, no invented market figures.
+5. **Real alternatives**: for an `opportunity`, the landscape includes "do nothing" and manual
+   workarounds, not only named competitors. For other types, the Problem or Users section names the
+   current workaround.
 6. **Ranked unknowns**: three to five critical unknowns, ranked, each typed (value, viability,
    feasibility, usability).
 7. **Falsifiable plan**: every critical unknown has a method, a validating signal, and a kill signal.
@@ -25,8 +26,12 @@ A brief meets the bar only when every criterion holds.
    scored under the same stated basis, so unbuilt capability is not credited as if it were shown,
    and the ranking notes when a tie or gap comes from the score cap rather than from evidence.
 9. **No premature solutioning**: no feature lists, architectures, or roadmaps; those belong to
-   later phases.
+   later phases. Structure or method the owner has explicitly decided is not solutioning: it is
+   recorded in the Decision register with who decided it.
 10. **Readable cold**: someone who was not in the conversation can act on the brief.
+11. **Fits the initiative type**: the type is recorded and matches the input, and the sections
+    follow it. A `decided` brief does not argue worth doing again, and every pending decision in
+    its Decision register has an owner and a date.
 
 ## Panel
 
@@ -38,7 +43,14 @@ A brief meets the bar only when every criterion holds.
 | `market-analyst` | Market analyst | Accuracy and completeness of the landscape, sizing method and arithmetic, differentiation defensibility, sourcing of every market claim. |
 | `principal-engineer` | Principal engineer | Hidden feasibility risk, build-buy-partner reasoning, dependencies on third parties, anything that makes the opportunity technically implausible. |
 | `risk-and-compliance` | Risk and compliance lead | Regulatory, legal, privacy, security, and ethical exposure; data the opportunity would require and its obligations. |
+| `domain-owner` | Domain owner | For `internal` and `decided`: does the brief reflect how the existing system and process really work, are sources of truth and coverage right, and are decisions already made recorded correctly? |
+| `downstream-consumer` | Downstream consumer | For `internal` and `decided`: can the people and phases that use this work act on it? Is the hand-off clear, are pending decisions owned and dated, and is anything they need missing? |
 | `red-team` | Adversarial red-teamer | The strongest argument that this fails. Wishful assumptions, survivorship bias, motivated reasoning, and what the brief avoids saying. |
 
-At `standard` depth use at least `principal-pm`, `skeptical-investor`, and `red-team`; at `deep`
-depth use the full panel.
+For an `opportunity`, at `standard` depth use at least `principal-pm`, `skeptical-investor`, and
+`red-team`; at `deep` depth use every persona except `domain-owner` and `downstream-consumer`.
+
+For `internal` and `decided`, replace `skeptical-investor` and `market-analyst` with
+`domain-owner` and `downstream-consumer`: at `standard` depth use at least `principal-pm`,
+`domain-owner`, and `red-team`; at `deep` depth use every persona except `skeptical-investor` and
+`market-analyst`.

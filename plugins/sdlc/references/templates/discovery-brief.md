@@ -1,14 +1,36 @@
 # Discovery brief template
 
-Fill every section or mark it `Not applicable: <reason>`. Keep the brief decision-oriented: a reader
-should know within the first screen whether to pursue the opportunity and why. Cite a source for
-every factual claim; anything without a source is an assumption and goes in the assumption log.
+Fill every section that applies to the initiative type, or mark it `Not applicable: <reason>`.
+Keep the brief decision-oriented: a reader should know within the first screen whether to pursue
+the initiative and why. Cite a source for every factual claim; anything without a source is an
+assumption and goes in the assumption log.
+
+## Initiative type
+
+Record one type in the frontmatter and fit the sections to it.
+
+- `opportunity`: a new product, feature, or bet whose worth is still to be judged. Every section
+  applies; this is the default when the type is unclear.
+- `internal`: an improvement for the owner's own organization, such as tooling, process, or a
+  platform, whose worth is still to be judged. Omit Opportunity size and Competitive landscape; the
+  Problem section carries the cost of the problem today.
+- `decided`: the owner has already decided to do the work, and the brief prepares it rather than
+  judging it, for example setting up a requirements effort or documenting an existing system.
+  Omit Opportunity size, Competitive landscape, and Build, buy, or partner. Include the Decision
+  register. Do not argue worth doing again; if evidence suggests the decision is wrong, raise one
+  escalation that says so.
+
+For `internal` and `decided`, include Options compared only when the owner must choose among
+options, and Build, buy, or partner (for `internal`) only when a capability could be bought.
+Leave an omitted section out entirely, and list the omitted sections in one line under the
+Summary instead of marking each one not applicable.
 
 ```markdown
 ---
 sdlc:
   artifact: discovery
   initiative: <slug>
+  initiative_type: <opportunity | internal | decided>
   version: 1
   status: draft
   mode: <interactive | autonomous>
@@ -29,6 +51,7 @@ sdlc:
 brief compares options, name the recommended option, or say that none is pre-selected and which
 evidence would separate them.
 **Confidence**: <high | medium | low>, because <what the confidence rests on>.
+**Sections omitted for this initiative type**: <list, or "none">.
 
 ## Problem
 
@@ -49,6 +72,8 @@ nothing changed, say so: that is a finding.>
 
 ## Opportunity size
 
+<`opportunity` only.>
+
 - **Method**: <top-down, bottom-up, or comparable; explain the arithmetic>
 - **Estimate**: <a range, never a single point, with each input sourced or logged as an assumption.
   When no input can be sourced, still give an order-of-magnitude range computed from logged
@@ -56,6 +81,8 @@ nothing changed, say so: that is a finding.>
 - **What would make it bigger or smaller**: <the inputs the estimate is most sensitive to>
 
 ## Competitive landscape
+
+<`opportunity` only.>
 
 | Alternative | Target segment | Pricing model | Distribution | Moat | Gap we could exploit |
 |---|---|---|---|---|---|
@@ -122,16 +149,46 @@ competitive response, dependency on a third party.
 ## Build, buy, or partner
 
 <Only when the opportunity depends on a capability that could be bought or partnered for;
-otherwise `Not applicable: <reason>`.>
+otherwise `Not applicable: <reason>`. Omitted for `decided`.>
 
 | Option | Strategic fit and control | Time to value | 3-year total cost | Risk profile | Reversibility in 18 months |
 |---|---|---|---|---|---|
 
 **Recommendation**: <option> because <reason>. **Would change if**: <condition>.
 
+## Existing system map
+
+<Optional, for any type: include when the initiative changes, replaces, or documents an existing
+system. Map what exists so the next phase knows what is covered and where the facts live.>
+
+| Area | What it does today | Source of truth | Coverage (documented, partly, undocumented) | Owner |
+|---|---|---|---|---|
+
+## Decision register
+
+<Required for `decided`; optional otherwise. Record decisions the owner has already made, so later
+phases treat them as given rather than as premature solutions, and the decisions still pending.>
+
+| # | Decision | Status (made, pending) | Made or owned by | Date made or needed by | Rationale or what it unblocks |
+|---|---|---|---|---|---|
+
+Order pending decisions by the date they are needed. A pending decision without an owner or a date
+is an open question.
+
+## Hand-off contract for the next phase
+
+<Optional, for any type: include when the next phase needs agreed ground rules, for example the
+format of its outputs, what each status means, and which sources win when they disagree.>
+
+- **Output format**: <what the next phase produces and where>
+- **Status definitions**: <each status and what it means>
+- **Source authority**: <sources ranked from most to least authoritative, and how conflicts are
+  settled>
+
 ## Next step
 
-<Pursue: run `/sdlc:prd` with this brief as input once approved. Investigate further: run the
+<Pursue: run `/sdlc:prd` with this brief as input once approved; for `decided`, this is the usual
+recommendation. Investigate further: run the
 evidence plan, starting with unknown #1. Stop: what would have to change to revisit.>
 ```
 
